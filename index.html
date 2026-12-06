@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>(function(){let t='light';try{t=localStorage.getItem('qz-theme')||'light'}catch(e){}document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=t==='auto'?'light dark':t})();</script>
+<title>秋招工作台 · 2027 校招投递管理 Demo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23eef2f9'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0.2' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2360a5fa'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='48' y='48' width='928' height='928' rx='212' fill='url(%23g)' stroke='%23d8e0ef' stroke-width='12'/%3E%3Cpath d='M396 346V282c0-32 26-58 58-58h116c32 0 58 26 58 58v64' fill='none' stroke='%232563eb' stroke-width='52' stroke-linecap='round'/%3E%3Crect x='204' y='336' width='616' height='456' rx='76' fill='url(%23b)'/%3E%3Cpath d='M204 412c0-42 34-76 76-76h464c42 0 76 34 76 76v74c0 22-16 40-38 46l-240 42c-20 4-40 4-60 0l-240-42c-22-6-38-24-38-46z' fill='url(%23f)'/%3E%3Crect x='468' y='526' width='88' height='68' rx='22' fill='%23f59e0b'/%3E%3Ccircle cx='760' cy='738' r='126' fill='%23fff'/%3E%3Ccircle cx='760' cy='738' r='102' fill='%2310b981'/%3E%3Cpath d='M718 740l32 32 58-62' fill='none' stroke='%23fff' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  /* 主题：日间白底 / 夜间炭黑底（#0f0f11 页底、#1a1a1d 卡面）。
+     强调色全站统一为蓝，不再按页切换（2026-11-26 收拢）。 */
+  /* ─── 配色令牌（2026-11-26 收拢版）──────────────────────────────
+     单一强调色 + 中性灰阶 + 三个语义色，仅此而已。
+     语义色只允许这三种用途，别处一律用中性色：
+       --danger 今天截止 / 已过期 / 逾期 / 删除
+       --warn   3 天内到期 / 笔试环节
+       --acc    主操作 / 选中态 / 面试环节（在途）
+     --u0/--u1/--u2 是日程倒计时的三档风险，分别指向上面三色。 */
+  :root{--bd:#d8dce3;--tx:#111318;--mut:#525866;--bg:#ffffff;--card:#f3f4f6;
+        --acc:#2563eb;--onAcc:#ffffff;--accTx:#1d4ed8;--accSoft:#dbeafe;
+        --hov:#e9ebef;--act:#dcdfe6;
+        --ok:#0f766e;--warn:#a16207;--danger:#c0392b;
+        --u0:#c0392b;--u1:#a16207;--u2:#525866;
+        --salbg:#f3e8ff;--saltx:#7c3aed;--doneBg:#ccfbf1;--doneTx:#0f766e}
+  html[data-theme="dark"]{--bd:#222222;--tx:#f2f2f2;--mut:#a3a3a8;--bg:#000000;--card:#0d0d0d;
+        --acc:#4d8bff;--onAcc:#ffffff;--accTx:#6da0ff;--accSoft:#102242;
+        --hov:#1e1e1e;--act:#262626;
+        --ok:#2dd4bf;--warn:#f7c948;--danger:#f87171;
+        --u0:#f87171;--u1:#f7c948;--u2:#8a8a90;
+        --salbg:#241345;--saltx:#c4b5fd;--doneBg:#0d2c2a;--doneTx:#2dd4bf}
+  @media (prefers-color-scheme: dark){html[data-theme="auto"]{--bd:#222222;--tx:#f2f2f2;--mut:#a3a3a8;--bg:#000000;--card:#0d0d0d;
+        --acc:#4d8bff;--onAcc:#ffffff;--accTx:#6da0ff;--accSoft:#102242;
+        --hov:#1e1e1e;--act:#262626;
+        --ok:#2dd4bf;--warn:#f7c948;--danger:#f87171;
+        --u0:#f87171;--u1:#f7c948;--u2:#8a8a90;
+        --salbg:#241345;--saltx:#c4b5fd;--doneBg:#0d2c2a;--doneTx:#2dd4bf}}
+  *{box-sizing:border-box} body{margin:0;font:14px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--tx)}
+  header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--bd);padding:10px 16px;z-index:9}
+  header .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  h1{font-size:17px;margin:0}
+  .tabs button{font-size:15px;padding:6px 16px} .tabs button.on{background:var(--acc);color:var(--onAcc);border-color:var(--acc);font-weight:600}
+  button{cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:4px 14px;font-size:13px;
+         transition:background .12s,border-color .12s,color .12s,filter .12s,transform .05s}
+  button:hover{border-color:var(--acc);color:var(--accTx);background:var(--hov)}
+  button:active{background:var(--act);transform:translateY(1px)}
+  button.primary{background:var(--acc);color:var(--onAcc);border-color:var(--acc);font-weight:600}
+  button.primary:hover{background:var(--acc);color:var(--onAcc);filter:brightness(1.1)}
+  button.primary:active{background:var(--acc);color:var(--onAcc);filter:brightness(.92);transform:translateY(1px)}
+  button.btn-done{background:var(--doneBg);color:var(--doneTx);border-color:transparent;font-weight:600}
+  button.btn-done:hover{background:var(--doneBg);color:var(--doneTx);filter:brightness(1.25)}
+  button.btn-done:active{background:var(--doneBg);color:var(--doneTx);filter:brightness(.9);transform:translateY(1px)}
+  button.btn-drop{color:var(--danger)}
+  button.btn-drop:hover{border-color:var(--danger);color:var(--danger);background:transparent}
+  button.btn-drop:active{background:var(--act);transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:default;transform:none;filter:none}
+  main{max-width:1060px;margin:0 auto;padding:16px 16px 60px}
+  /* 统计卡 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 12px}
+  @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;position:relative;overflow:hidden}
+  .stat .num{font-size:26px;font-weight:700;line-height:1.15}
+  .stat .num .u{font-size:15px;font-weight:400;color:var(--mut);margin-left:3px}
+  .stat .num.red{color:var(--danger)}
+  .stat .lab{color:var(--mut);font-size:13px;margin-top:2px}
+  .distline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:13.5px;margin:2px 0 12px}
+  .distline b{color:var(--tx)}
+  .themebtn{border-radius:999px;padding:5px 14px}
+  /* 搜索与页签 */
+  .search{width:100%;padding:10px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-size:14px;margin:0 0 14px}
+  .search::placeholder{color:var(--mut)}
+  .btabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+  .btabs button{font-size:14.5px;padding:7px 18px;border-radius:999px}
+  .btabs button.on{background:var(--acc);color:var(--onAcc);border-color:var(--acc);font-weight:600}
+  .btabs button.on:hover{color:var(--onAcc);filter:brightness(1.08)}
+  /* 分区标题 */
+  h2{font-size:19px;margin:20px 0 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  h2 .cnt{font-size:13.5px;color:var(--mut);font-weight:400}
+  h3{font-size:14.5px;margin:16px 0 8px}
+  h3 .cnt{font-size:12.5px;color:var(--mut);font-weight:400}
+  /* 卡片 */
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+  .chead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--onAcc);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center}
+  .co{font-size:16.5px;font-weight:700} .unit{color:var(--mut);font-size:13px}
+  .dlbadge{display:inline-block;background:var(--hov);color:var(--mut);border-radius:999px;padding:1px 10px;font-size:12.5px;margin:8px 0 2px}
+  .descr{color:var(--mut);font-size:13.5px;white-space:pre-wrap;margin:8px 0}
+  .intro{display:flex;gap:8px;align-items:flex-start;background:var(--hov);border-radius:10px;padding:9px 12px;color:var(--tx);font-size:13px;line-height:1.55;margin:10px 0 0}
+  .intro .ic{flex:none;margin-top:2px;color:var(--accTx)}
+  .notes{border-left:3px solid var(--bd);padding-left:12px;margin:12px 0 2px}
+  .notes .descr{margin:2px 0}
+  .nlab{display:flex;align-items:center;gap:4px;color:var(--mut);font-size:11.5px;font-weight:600;margin-bottom:2px}
+  .job{border:1px solid var(--bd);border-radius:10px;margin-top:10px;padding:10px 12px;background:color-mix(in srgb,var(--hov) 45%,var(--card))}
+  .job .t{font-weight:700;font-size:15px} .job .m{color:var(--mut);font-size:12.5px}
+  .job .d{font-size:13.5px;white-space:pre-wrap;margin:5px 0;color:var(--tx)}
+  .ops{margin:8px 0 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .badge{font-size:12px;border-radius:999px;padding:2px 10px;background:var(--btnBg);color:var(--tx)}
+  .badge.done{background:var(--doneBg);color:var(--doneTx)}
+  .links{margin:8px 0 2px}
+  .links a,.job a,.card a{color:var(--accTx)}
+  .tagrow{margin-top:10px}
+  .tag{display:inline-block;background:var(--accSoft);color:var(--accTx);border-radius:999px;padding:1px 10px;font-size:12.5px;margin:2px 6px 2px 0}
+  .tag.hot{background:var(--dropBg);color:var(--danger);font-weight:600}
+  .pill{font-size:13px;border:1px solid var(--warn);color:var(--warn);border-radius:999px;padding:2px 10px;font-weight:600}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+  td,th{border-bottom:1px solid var(--bd);padding:7px 9px;text-align:left;vertical-align:top;font-size:13px}
+  .st-投递中{color:var(--accTx)} .st-笔试{color:var(--warn)} .st-面试{color:var(--ok)} .st-未通过{color:var(--mut)}
+  .mut{color:var(--mut)} .small{font-size:12.5px}
+  a{color:var(--accTx)}
+  /* 日程页 */
+  .sched-head{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin:4px 0 14px}
+  .today{font-size:27px;font-weight:700;line-height:1.25}
+  .today .bdate{color:var(--accTx)}
+  .sched-head .sub{color:var(--mut);font-size:13.5px;margin-top:3px}
+  /* 日程行：左栏日期/倒计时 + 公司·标题 + 状态行，收起 ~52px */
+  .srow .rhead{grid-template-columns:54px minmax(0,1fr) auto 16px;column-gap:10px}
+  .srow .rbody{padding-left:76px}   /* 12 头部内边距 + 54 日期栏 + 10 间距：与标题左缘严格对齐 */
+  .srow.hot0{--cdc:var(--danger)}
+  .srow.hot1{--cdc:var(--warn)}
+  .srow.hot0 .rhead,.srow.hot1 .rhead{box-shadow:inset 3px 0 0 var(--cdc)}
+  .lg-inline{font-size:12px;font-weight:400;color:var(--mut);white-space:nowrap}
+  .sdate{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .sdate b{font-size:13px;font-weight:600;color:var(--tx);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .sdate span{font-size:10.5px;color:var(--mut);white-space:nowrap;margin-top:1px}
+  .sdate b.u0{color:var(--danger)}
+  .sdate b.u1{color:var(--warn)}
+  .sline1{display:flex;gap:6px;align-items:baseline;min-width:0}
+  .sline1 .rco{flex:0 1 auto}
+  .stitle{font-size:14px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .smeta2{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin-top:3px;font-size:12.5px;color:var(--mut)}
+  .smeta2 .smtxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .smeta2 .tag{margin:0;padding:0 8px;font-size:11.5px;line-height:1.6}
+  .smeta2 .wtag{margin-left:0;font-size:11.5px}
+  .cdpill{font-size:12px;font-weight:600;white-space:nowrap;border:1px solid var(--bd);border-radius:999px;padding:0 8px;color:var(--mut);line-height:1.7}
+  .cdpill.u0{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,transparent)}
+  .cdpill.u1{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 18px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:99;max-width:88vw;text-align:center}
+  .toast.show{opacity:.94}
+  /* 图标化：内联 SVG 图标与长文折叠 */
+  .ic{width:15px;height:15px;vertical-align:-2.5px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .ic.lg{width:19px;height:19px;vertical-align:-3.5px}
+  button .ic{margin-right:4px}
+  button.ibtn{padding:4px 8px}
+  button.ibtn .ic{margin-right:0}
+  .tag .ic{width:12.5px;height:12.5px;vertical-align:-2px;margin-right:3px}
+  .badge .ic{width:12.5px;height:12.5px;vertical-align:-2px;margin-right:3px}
+  .dlbadge .ic{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
+  .stat .lab .ic{margin-right:4px}
+  h2 .ic{margin-right:5px}
+  .distline .ic{margin-right:3px}
+  .clamp{max-height:3.3em;overflow:hidden}
+  .clampwrap.open .clamp{max-height:none}
+  .clampbtn{display:inline-flex;align-items:center;gap:1px;color:var(--accTx);background:none;border:none;padding:2px 8px;font-size:12.5px;margin-top:2px}
+  .clampbtn .ic{margin-right:0;transition:transform .15s}
+  .clampwrap.open .clampbtn .ic{transform:rotate(180deg)}
+  /* 对齐修正：图标与文字一律 flex 居中，消除基线漂移；折叠改精确两行裁切 */
+  button{display:inline-flex;align-items:center;justify-content:center}
+  .tag,.badge,.dlbadge{display:inline-flex;align-items:center;gap:3px}
+  .tag .ic,.badge .ic,.dlbadge .ic{margin-right:0}
+  .stat .lab{display:flex;align-items:flex-start;gap:4px}
+  .stat .lab .ic{margin-right:0;margin-top:2.5px}
+  .iline{display:flex;align-items:center;gap:4px}
+  .rush .rtime{display:flex;align-items:center;gap:5px}
+  .job .m{display:inline-flex;align-items:center;gap:2px;vertical-align:middle}
+.sal,.job .m.sal{color:var(--saltx);background:var(--salbg);font-weight:700;border-radius:6px;padding:1px 6px}
+  .sal .ic{width:12px;height:12px;color:var(--saltx);opacity:.75}
+  .salnote{font-style:normal;font-weight:400;font-size:11.5px;color:var(--mut);margin-left:5px}
+  .dst{display:inline-flex;align-items:center;gap:3px}
+  .dst .ic{margin-right:0}
+  .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-height:none}
+  .clampwrap.open .clamp{display:block;-webkit-line-clamp:unset}
+</style>
+<!-- 秋招工作台 · 2027 校招投递管理交互 Demo（纯前端脱敏演示） -->
+<style>
+.frm label{display:block;font-size:12.5px;color:var(--mut);margin:8px 0 3px}
+.frm input[type=text],.frm input[type=date],.frm input[type=url],.frm select,.frm textarea{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font-size:13.5px}
+.frm textarea{min-height:56px;resize:vertical}
+.frm .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:760px){.frm .grid{grid-template-columns:1fr}}
+.frm .jobrow{border:1px dashed var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0}
+.frm .frow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;border-top:1px solid var(--bd);padding-top:10px;flex:none}
+select.stsel{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:2px 8px;font-size:12.5px}
+.mini{padding:2px 10px;font-size:12px}
+  /* ─── 配色收拢（2026-11-26 重写，替代原「彩色化」9 色体系）────────
+     原来 4 张统计卡 4 色顶条 + 8 个板块页签 8 色 + 8 个日程类型 8 色
+     + 状态 4 色 + 头像编号 8 色 = 32 种色相同时在场，等于没有强调。
+     现在：统计卡顶条与数字一律中性，页签统一强调色，
+     颜色只保留在真正有语义的三处（截止/笔试/面试）。 */
+  /* 统计卡不再有彩色顶条：四个数字靠字号和位置就够了，加色条只是多四块噪音 */
+  .stat.zero .num{color:var(--mut)}
+  .stat.zero .lab .ic{color:var(--mut)}
+  .stat .num{color:var(--tx);font-variant-numeric:tabular-nums}
+  .stat .lab .ic{color:var(--mut)}
+  /* 板块页签 / 日程类型页签：只留强调色，不再按类型分色 */
+  #btabs button.on,#btabs button.on:hover{background:var(--acc);border-color:var(--acc);color:var(--onAcc)}
+  .btabs button.on[data-k]{background:var(--acc);border-color:var(--acc);color:var(--onAcc)}
+  /* 状态语义：投递中＝中性（在途且无消息），笔试＝琥珀，面试＝蓝，未通过＝灰 */
+  .dst.stc-投递中,.st-投递中{color:var(--tx)}
+  .dst.stc-笔试,.st-笔试{color:var(--warn)}
+  .dst.stc-面试,.st-面试{color:var(--accTx)}
+  .dst.stc-未通过,.st-未通过{color:var(--mut)}
+  .dst.stc-暂缓,.st-暂缓{color:var(--mut)}
+  /* 日程类型标签：默认中性灰，只有「网申截止」用红——类型本身已由文字+图标表达 */
+  .tag[class*="tyc-"]{background:var(--hov);color:var(--mut)}
+  .tag.tyc-deadline{background:color-mix(in srgb,var(--danger) 11%,transparent);color:var(--danger)}
+  .tag.tyc-interview{background:var(--accSoft);color:var(--accTx)}
+  .tag.tyc-exam-online,.tag.tyc-exam-offline,.tag.tyc-assess{background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--warn)}
+  /* 日历模式（2026-11-26 新增） */
+  .seg{display:inline-flex;border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+  .seg button{border:none;border-radius:0;background:var(--card);padding:5px 14px}
+  .seg button.on{background:var(--acc);color:var(--onAcc);font-weight:600}
+  .calbar{display:flex;align-items:center;gap:8px;margin:6px 0 10px;flex-wrap:wrap}
+  .caltitle{font-size:17px;font-weight:700;margin:0 4px}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .cwd{text-align:center;color:var(--mut);font-size:12.5px;padding:2px 0}
+  .cday{background:var(--card);border:1px solid var(--bd);border-radius:10px;min-height:64px;padding:5px 7px;cursor:pointer}
+  .cday.empty{background:transparent;border:none;cursor:default}
+  .cday .cnum{font-weight:600;font-size:13.5px}
+  .cday.today{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+  .cday.today .cnum{color:var(--accTx)}
+  .cday.sel{background:var(--accSoft)}
+  .cdots{display:flex;gap:3px;margin-top:3px;align-items:center;min-height:7px}
+  .cdot{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .cmore{font-size:10.5px;color:var(--mut)}
+  .ccnt{font-size:11px;color:var(--mut);margin-top:2px}
+  .cday.week{min-height:118px;cursor:pointer}
+  .citem{font-size:11px;line-height:1.35;background:var(--hov);border-left:3px solid #999;border-radius:4px;padding:2px 5px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .btabs.chips button{padding:5px 12px;font-size:13.5px}
+  .ihead{display:flex;align-items:flex-start;gap:8px}
+  .wtag{display:inline-flex;align-items:center;gap:3px;background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--warn);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600;margin-left:6px;vertical-align:middle}
+  .wtag.crit{background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
+  .wtag .ic{width:12px;height:12px}
+  .item .small .ic{margin-right:4px}
+  .dlbadge.dlurg{background:color-mix(in srgb,var(--u0) 13%,transparent);color:var(--u0);font-weight:600}
+  .cday{position:relative}
+  .tflag{position:absolute;top:5px;right:6px;background:var(--acc);color:#fff;border-radius:999px;font-size:10px;line-height:1.5;padding:0 5px}
+  #form-area:not(:empty),#sform-area:not(:empty){position:fixed;inset:0;z-index:60;background:rgba(15,15,15,.45);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+  #form-area .card.frm,#sform-area .card.frm{width:min(680px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;margin:0 auto}
+  .frm .fhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+  .frm .fhead h3{margin:0;flex:1}
+  .frm .fbody{overflow:auto;flex:1;min-height:0}
+  .frm select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px}
+  .caps{display:flex;gap:6px;margin-top:3px}
+  .caps button{padding:7px 16px}
+  .caps button.on{background:var(--acc);color:var(--onAcc);border-color:var(--acc);font-weight:600}
+  .moreopts{margin-top:10px;border:1px dashed var(--bd);border-radius:10px;padding:8px 12px}
+  .moreopts summary{cursor:pointer;color:var(--mut);font-size:13px}
+  #btabs{gap:6px}
+  #btabs button{padding:5px 11px;font-size:13.5px}
+  .wtag.amb{color:var(--mut);background:var(--hov)}
+  /* ─── 表格可读性修复（2026-11-26）──────────────────────────────
+     症状：7 列表格在 1060px 内用 auto 布局，公司名被压成一字一列（竖排），
+     日期断成两行。做法：固定布局 + 每表 colgroup 定列宽 + 超长单行省略。 */
+  table{table-layout:fixed}
+  td,th{overflow-wrap:break-word}
+  .tnowrap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tclamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+  /* 表格内状态：原生 select 收成「色点 + 文字」的只读徽章外观，
+     仍是原生下拉（必须显式点选才改值），不会再被误触改写。 */
+  .stpill{position:relative;display:inline-flex;align-items:center;max-width:100%}
+  .stpill .sdot{position:absolute;left:8px;width:5px;height:5px;border-radius:50%;background:currentColor;pointer-events:none;opacity:.95}
+  select.stsel{appearance:none;-webkit-appearance:none;border:1px solid var(--bd);border-radius:999px;
+    background:var(--card);color:inherit;font-size:12.5px;font-weight:600;line-height:1.7;
+    padding:2px 9px 2px 18px;cursor:pointer;max-width:100%}
+  select.stsel:hover{border-color:var(--acc);background:var(--hov)}
+  /* 视觉解嵌套：卡片内的灰底块改为发丝线，减少「灰框套灰框」的边界打架 */
+  .intro{background:transparent;border-left:2px solid var(--bd);border-radius:0;padding:1px 0 1px 10px}
+  .job{background:transparent;border-radius:8px}
+  .card{border-radius:12px}
+  /* ─── 行 + 展开（2026-11-26）────────────────────────────────────
+     75 张卡原地铺开时，每张 420px 高、含 4 层嵌套，一屏 1.5 条。
+     改成「一行一家公司，点开才看全文」：收起 52px，展开才铺内容。
+     视觉上用一条连续的列表容器（相邻行共用一条发丝线），
+     不再是 75 个独立浮块。 */
+  .rlist{border:1px solid var(--bd);border-radius:10px;background:var(--card);overflow:hidden}
+  .rrow+.rrow{border-top:1px solid var(--bd)}
+  .rrow.open{background:var(--card)}
+  .rhead{display:grid;grid-template-columns:26px minmax(0,1fr) auto 16px;gap:10px;align-items:center;
+    padding:8px 12px;min-height:52px;cursor:pointer;outline-offset:-2px}
+  .rhead:hover{background:var(--hov)}
+  .rhead:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+  .rno{font-size:12px;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+  .rco{font-weight:600;font-size:14.5px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .runit{color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 0}
+  .rjobline{color:var(--mut);font-size:12.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rjobline b{color:var(--tx);font-weight:500}
+  .rmeta{display:flex;align-items:center;gap:6px;justify-content:flex-end;flex:none}
+  .rmeta .dltag{font-size:12px;color:var(--mut);white-space:nowrap}
+  .rmeta .dltag.urg{color:var(--danger);font-weight:600}
+  .rmeta .jt{font-size:12px;color:var(--mut);white-space:nowrap}
+  .rmeta .pz{font-size:11.5px;color:var(--mut);border:1px solid var(--bd);border-radius:999px;padding:0 7px;white-space:nowrap}
+  .rchev{display:flex;align-items:center;justify-content:center;color:var(--mut)}
+  .rchev .ic{width:14px;height:14px;transition:transform .16s}
+  .rrow.open .rchev .ic{transform:rotate(180deg)}
+  .rrow.open .rhead{background:var(--hov)}
+  .rbody{padding:12px 14px 16px 48px;border-top:1px solid var(--bd);background:var(--card)}
+  .dlsub{opacity:1}
+  @media (max-width:640px){
+    .rbody{padding-left:14px}
+    .rmeta .jt{display:none}
+    .runit{display:none}          /* 窄屏先牺牲单位全称，保住公司名与岗位 */
+    .dlsub{display:none}          /* 只留「剩 N 天」，不要「· 12-06 截止」 */
+    .rhead{grid-template-columns:22px minmax(0,1fr) auto 14px;gap:8px;padding:8px 10px}
+    .h2ops button{padding:2px 8px}
+  }
+  .rbody .rfoot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--bd)}
+  /* 阶段清单（面试中 / 笔试中）：一行一条，两行封顶 */
+  .rrow .stageMeta{font-size:12.5px;color:var(--mut);margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  /* 已投记录：同一公司合并成一条，岗位收在展开区（表格式列对齐留给展开内的 .rjob） */
+  .rstats{font-size:12px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+  /* 薪资列（2026-11-26）：458 条里 206 条填了薪资，收起态一条都看不到，
+     要逐条展开才知道值不值得投。单独给一列右对齐的数字，竖着扫就能比。
+     颜色单独给主色（2026-11-26 二次）：整行公司/岗位/状态/日期都是灰阶，
+     只有薪资带颜色，一眼能从「这行都有什么」里把金额挑出来；
+     「面议」不是一个数，跟空值一样走灰，不让它抢注意力。
+     原文多是「参考：8千-1.5万（51job 同名校招岗）」这种长串，
+     列里只放去掉来源注释的数字核心，全文留 title 悬停看。
+     多岗口径不同就并列（去重后最多两条，再多写「等 N 档」），没填的留空不写占位。 */
+  .crow .rhead,.rgrow .rhead{grid-template-columns:26px minmax(0,1fr) 148px auto 16px}
+  .rsal{font-size:12.5px;font-weight:600;color:var(--saltx);text-align:right;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+  .rsal.mut{font-weight:400;color:var(--mut)}
+  .rsal.none{font-weight:400;color:var(--mut);opacity:.5}
+  .filtering .rgrow .rmeta .jt,.filtering .rgrow .rmeta .rstats{display:none}
+  .rgrow .rmeta .dltag{margin-left:2px;padding-left:8px;border-left:1px solid var(--bd)}
+  .rjob{display:grid;grid-template-columns:88px minmax(0,1fr) auto 30px;gap:10px;align-items:start;
+        padding:9px 0;border-top:1px solid var(--bd)}
+  .rjob:first-child{border-top:0;padding-top:2px}
+  .rjob .jdate{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
+  .rjob .jmain{min-width:0}
+  .rjob .jtitle{font-size:14px;color:var(--tx);line-height:1.45;overflow-wrap:anywhere}
+  .rjob .jtitle a{color:var(--accTx)}
+  .rjob .jsub{font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.5;
+        display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rjob .stpill{justify-self:end;align-self:start}
+  .rjob .btn-drop{justify-self:end;align-self:start}
+  @media (max-width:640px){
+    .rjob{grid-template-columns:74px minmax(0,1fr) auto 26px;gap:8px}
+    .srow .rhead{grid-template-columns:46px minmax(0,1fr) auto 14px;column-gap:8px}
+    .crow .rhead,.rgrow .rhead{grid-template-columns:22px minmax(0,1fr) auto 14px}
+    .rsal{display:none}                        /* 窄屏先舍薪资列，展开里还有 */
+    .rgrow .rmeta .dltag{display:none}          /* 窄屏先舍日期，状态是判断依据 */
+    .rgrow .rmeta .rstats{max-width:92px;overflow:hidden;text-overflow:ellipsis}
+    .rgrow .rmeta .jt{display:inline}           /* 岗位数比日期重要，窄屏留着 */
+  }
+  /* 展开/收起全部 */
+  .h2ops{display:flex;gap:6px;align-items:center;margin-left:auto;font-weight:400;flex-wrap:wrap;max-width:100%}
+  .h2ops button{padding:2px 10px;font-size:12.5px;color:var(--mut)}
+  /* ─── 统一精排设计系统：无描边实色块面 × 像素君语义色板（纯黑/纯白底 + 蓝主色 + 薪资紫 + Teal 绿 + 暖黄琥珀 + 统一红） ─── */
+  :root{
+    color-scheme:light dark;
+    --bg:#ffffff;--card:#f3f4f6;--surface:#e6e8ec;--elev:#ffffff;--hov:#e9ebef;--act:#dcdfe6;
+    --bd:#d8dce3;--bdStrong:#c5cbd6;
+    --tx:#111318;--mut:#525866;--mut2:#646b7a;
+    --tagOnDanger:#ffffff;
+    --acc:#2563eb;--accTx:#1d4ed8;--accSoft:#dbeafe;--onAcc:#ffffff;
+    --c-blue:#2563eb;--c-green:#0f766e;--c-amber:#a16207;
+    --ok:#0f766e;--warn:#a16207;--danger:#c0392b;
+    --btnBg:#e9ebef;--btnHov:#dcdfe6;--btnAct:#cfd4de;
+    --priBg:#2563eb;--priHov:#1d4ed8;--priAct:#1e40af;
+    --ctaBg:var(--priBg);--ctaHov:var(--priHov);--ctaAct:var(--priAct);--ctaTx:#ffffff;
+    --doneBg:#ccfbf1;--doneBd:transparent;--doneTx:#0f766e;--doneSolid:#0f766e;--doneHov:#0d5f59;
+    --pauseBg:#fef9c3;--pauseBd:transparent;--pauseTx:#854d0e;--pauseSolid:#a16207;--pauseHov:#854d0e;
+    --dropBg:#fee2e2;--dropBd:transparent;--dropTx:#b91c1c;--dropSolid:#c0392b;--dropHov:#a32f23;
+    --salbg:#f3e8ff;--saltx:#7c3aed;
+    --ev-blue-bg:#dbeafe;--ev-blue-tx:#1d4ed8;--ev-blue-bd:transparent;
+    --ev-green-bg:#ccfbf1;--ev-green-tx:#0f766e;--ev-green-bd:transparent;
+    --ev-amber-bg:#fef9c3;--ev-amber-tx:#854d0e;--ev-amber-bd:transparent;
+    --ev-red-bg:#fee2e2;--ev-red-tx:#b91c1c;--ev-red-bd:transparent;
+    --segBg:#e9ebef;--segOn:#ffffff;--segTx:#1d4ed8;
+    --inpBg:#eceef2;--todayBg:#2563eb;--todayTx:#ffffff;
+    --panelShadow:none;
+    --btnShadow:none;
+    --shadow-sm:0 1px 2px rgba(17,19,24,.08);
+    --shadow-md:0 16px 40px rgba(17,19,24,.16);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#000000;--card:#0d0d0d;--surface:#171717;--elev:#141414;--hov:#1e1e1e;--act:#262626;
+    --bd:#222222;--bdStrong:#303030;
+    --tx:#f2f2f2;--mut:#a3a3a8;--mut2:#8a8a90;--tagOnDanger:#2a0a0a;
+    --acc:#4d8bff;--accTx:#6da0ff;--accSoft:#102242;--onAcc:#ffffff;
+    --c-blue:#4d8bff;--c-green:#2dd4bf;--c-amber:#f7c948;
+    --ok:#2dd4bf;--warn:#f7c948;--danger:#f87171;
+    --btnBg:#1a1a1a;--btnHov:#242424;--btnAct:#2e2e2e;
+    --priBg:#2563eb;--priHov:#3b76f6;--priAct:#1d4ed8;
+    --ctaBg:var(--priBg);--ctaHov:var(--priHov);--ctaAct:var(--priAct);--ctaTx:#ffffff;
+    --doneBg:#0d2c2a;--doneBd:transparent;--doneTx:#2dd4bf;--doneSolid:#0f766e;--doneHov:#148c82;
+    --pauseBg:#2e2408;--pauseBd:transparent;--pauseTx:#f7c948;--pauseSolid:#a16207;--pauseHov:#ba730a;
+    --dropBg:#331111;--dropBd:transparent;--dropTx:#f87171;--dropSolid:#c0392b;--dropHov:#d94436;
+    --salbg:#241345;--saltx:#c4b5fd;
+    --ev-blue-bg:#102242;--ev-blue-tx:#7aaaff;--ev-blue-bd:transparent;
+    --ev-green-bg:#0d2c2a;--ev-green-tx:#2dd4bf;--ev-green-bd:transparent;
+    --ev-amber-bg:#2e2408;--ev-amber-tx:#f7c948;--ev-amber-bd:transparent;
+    --ev-red-bg:#331111;--ev-red-tx:#f87171;--ev-red-bd:transparent;
+    --segBg:#121212;--segOn:#242424;--segTx:#6da0ff;
+    --inpBg:#141414;--todayBg:#2563eb;--todayTx:#ffffff;
+    --panelShadow:none;
+    --btnShadow:none;
+    --shadow-sm:0 2px 6px rgba(0,0,0,.55);
+    --shadow-md:0 22px 52px rgba(0,0,0,.85);
+  }
+  @media (prefers-color-scheme:dark){
+    html:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#000000;--card:#0d0d0d;--surface:#171717;--elev:#141414;--hov:#1e1e1e;--act:#262626;
+      --bd:#222222;--bdStrong:#303030;
+      --tx:#f2f2f2;--mut:#a3a3a8;--mut2:#8a8a90;--tagOnDanger:#2a0a0a;
+      --acc:#4d8bff;--accTx:#6da0ff;--accSoft:#102242;--onAcc:#ffffff;
+      --c-blue:#4d8bff;--c-green:#2dd4bf;--c-amber:#f7c948;
+      --ok:#2dd4bf;--warn:#f7c948;--danger:#f87171;
+      --btnBg:#1a1a1a;--btnHov:#242424;--btnAct:#2e2e2e;
+      --priBg:#2563eb;--priHov:#3b76f6;--priAct:#1d4ed8;
+      --ctaBg:var(--priBg);--ctaHov:var(--priHov);--ctaAct:var(--priAct);--ctaTx:#ffffff;
+      --doneBg:#0d2c2a;--doneBd:transparent;--doneTx:#2dd4bf;--doneSolid:#0f766e;--doneHov:#148c82;
+      --pauseBg:#2e2408;--pauseBd:transparent;--pauseTx:#f7c948;--pauseSolid:#a16207;--pauseHov:#ba730a;
+      --dropBg:#331111;--dropBd:transparent;--dropTx:#f87171;--dropSolid:#c0392b;--dropHov:#d94436;
+      --salbg:#241345;--saltx:#c4b5fd;
+      --ev-blue-bg:#102242;--ev-blue-tx:#7aaaff;--ev-blue-bd:transparent;
+      --ev-green-bg:#0d2c2a;--ev-green-tx:#2dd4bf;--ev-green-bd:transparent;
+      --ev-amber-bg:#2e2408;--ev-amber-tx:#f7c948;--ev-amber-bd:transparent;
+      --ev-red-bg:#331111;--ev-red-tx:#f87171;--ev-red-bd:transparent;
+      --segBg:#121212;--segOn:#242424;--segTx:#6da0ff;
+      --inpBg:#141414;--todayBg:#2563eb;--todayTx:#ffffff;
+      --panelShadow:none;
+      --btnShadow:none;
+      --shadow-sm:0 2px 6px rgba(0,0,0,.55);
+      --shadow-md:0 22px 52px rgba(0,0,0,.85);
+    }
+  }
+
+  body{
+    background:var(--bg);color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Hiragino Sans GB",sans-serif;
+    font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    transition:background-color .15s var(--ease),color .15s var(--ease);
+  }
+  body.modal-open{overflow:hidden}
+  main{max-width:1200px;margin:0 auto;padding:12px 24px 64px}
+  a{color:var(--accTx);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* 极简一体顶栏（无描边，纯画布托底） */
+  header{
+    position:sticky;top:0;z-index:40;background:var(--bg);
+    border-bottom:none;box-shadow:none;backdrop-filter:none;
+  }
+  header .row.hinner{max-width:1200px;margin:0 auto;padding:0 24px;height:56px;gap:12px;flex-wrap:nowrap}
+  h1{font-size:15.5px;font-weight:700;letter-spacing:-.02em;color:var(--tx);white-space:nowrap}
+  .htools{display:inline-flex;align-items:center;gap:7px;flex-shrink:0}
+  .hsearch{position:relative;display:inline-flex;align-items:center;width:236px;transition:width .18s var(--ease)}
+  .hsearch:focus-within{width:296px}
+  .hsearch .sic{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--mut2);pointer-events:none}
+  .hsearch input.search{
+    width:100%;height:34px;margin:0;padding:0 12px 0 32px;border-radius:9px;
+    border:none;background:var(--inpBg);color:var(--tx);
+    font-size:13px;transition:background-color .15s,box-shadow .15s;
+  }
+  .hsearch input.search::placeholder{color:var(--mut2)}
+  .hsearch input.search:hover{background:var(--surface)}
+  .hsearch input.search:focus{outline:none;background:var(--elev);box-shadow:0 0 0 2px var(--acc)}
+
+  /* 分段控件（无描边实色底座） */
+  .tabs,.seg{
+    display:inline-flex;align-items:center;gap:2px;padding:3px;
+    border-radius:9px;background:var(--segBg);border:none;
+  }
+  .tabs button,.seg button{
+    height:28px;padding:0 12px;border-radius:7px;border:none;
+    background:transparent;color:var(--mut);font-size:12.5px;font-weight:600;
+    box-shadow:none;transition:background-color .15s,color .15s,box-shadow .15s;
+  }
+  .tabs button:hover,.seg button:hover{color:var(--tx);background:transparent;filter:none}
+  .tabs button.on,.seg button.on,.tabs button.on:hover,.seg button.on:hover{
+    background:var(--segOn);color:var(--segTx);font-weight:700;box-shadow:var(--shadow-sm);filter:none;
+  }
+
+  /* 按钮体系：全面去描边，靠实色色块区分层级 */
+  button{
+    height:34px;padding:0 13px;border-radius:9px;border:none;
+    background:var(--btnBg);color:var(--tx);font-size:13px;font-weight:600;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    white-space:nowrap;cursor:pointer;box-shadow:none;
+    transition:background-color .14s var(--ease),color .14s var(--ease),transform .08s;
+  }
+  button:hover{background:var(--btnHov);color:var(--tx);filter:none}
+  button:active{background:var(--btnAct);transform:translateY(1px)}
+  button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  button.mini{height:29px;padding:0 11px;border-radius:7px;font-size:12px}
+  button.icbtn,button.ibtn{width:34px;height:34px;padding:0;border-radius:9px}
+  button.ibtn.mini{width:29px;height:29px;padding:0;border-radius:7px}
+  button.themebtn{height:34px;padding:0 11px;font-size:12.5px;color:var(--mut);font-weight:600}
+  button.themebtn:hover{color:var(--tx)}
+
+  button.primary{background:var(--priBg);color:#ffffff;font-weight:700}
+  button.primary:hover{background:var(--priHov);color:#ffffff}
+  button.primary:active{background:var(--priAct);transform:translateY(1px)}
+
+  /* P0-1 语义色按钮降噪：中性底色 + 语义色图标，hover 才显柔和语义底色 */
+  button.btn-done{background:var(--btnBg);color:var(--tx);font-weight:600}
+  button.btn-done .ic{color:var(--doneSolid)}
+  button.btn-done:hover{background:var(--doneBg);color:var(--doneTx)}
+  button.btn-pause{background:var(--btnBg);color:var(--tx);font-weight:600}
+  button.btn-pause .ic{color:var(--pauseSolid)}
+  button.btn-pause:hover{background:var(--pauseBg);color:var(--pauseTx)}
+  button.btn-drop{background:var(--btnBg);color:var(--tx);font-weight:600}
+  button.btn-drop .ic{color:var(--dropSolid)}
+  button.btn-drop:hover{background:var(--dropBg);color:var(--dropTx)}
+  button:disabled{opacity:.38;cursor:default;transform:none}
+
+  .hmenu{position:relative;flex:none}
+  .hmenu summary{
+    list-style:none;display:inline-flex;align-items:center;gap:5px;
+    height:34px;padding:0 11px;border-radius:9px;border:none;
+    background:var(--btnBg);color:var(--tx);font-size:12.5px;font-weight:600;
+    cursor:pointer;transition:background-color .14s,color .14s;
+  }
+  .hmenu summary::-webkit-details-marker{display:none}
+  .hmenu summary:hover,.hmenu[open] summary{background:var(--btnHov);color:var(--tx)}
+  .hmenu-pop{
+    position:absolute;top:calc(100% + 6px);right:0;z-index:60;
+    background:var(--elev);border:none;border-radius:12px;
+    padding:6px;box-shadow:var(--shadow-md);min-width:172px;
+  }
+  .hmenu-pop button{
+    border:none;background:transparent;color:var(--tx);border-radius:7px;
+    height:34px;width:100%;justify-content:flex-start;padding:0 10px;font-size:13px;font-weight:500;
+  }
+  .hmenu-pop button:hover{background:var(--hov);color:var(--tx)}
+
+  /* 无描边实色块面 KPI 条（点击直达对应分类） */
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+  .sched-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 16px;margin:0 0 12px;border-radius:10px;background:var(--card);font-size:13px;color:var(--mut)}
+  .sched-strip .ss-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .sched-strip .ss-item b{color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums}
+  .sched-strip .ss-item.urg b{color:var(--danger)}
+  .sched-strip .ss-sep{color:var(--bdStrong)}
+  .stat{
+    background:var(--card);border:none;border-radius:12px;
+    padding:14px 18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    box-shadow:none;cursor:pointer;
+    transition:background-color .15s var(--ease),transform .12s var(--ease);
+  }
+  .stat.zero{box-shadow:none}
+  .stat::before{display:none}
+  .stat:hover{background:var(--surface);transform:translateY(-1px)}
+  .stat .num{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1.05}
+  .stat.zero .num{color:var(--mut2)}
+  .stat .lab{font-size:12.5px;color:var(--mut);font-weight:600;display:inline-flex;align-items:center;gap:5px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* 实色胶囊分类 Tab（去底线描边） */
+  #btabs{
+    display:flex;gap:6px;margin:0 0 16px;padding:0;
+    border-bottom:none;overflow-x:auto;overflow-y:hidden;
+    flex-wrap:nowrap;scrollbar-width:none;
+  }
+  #btabs::-webkit-scrollbar{display:none}
+  #btabs button{
+    position:relative;height:34px;border:none;border-radius:9px;
+    background:transparent;color:var(--mut);padding:0 13px;font-size:13px;
+    font-weight:600;white-space:nowrap;gap:5px;font-variant-numeric:tabular-nums;
+  }
+  #btabs button:hover{color:var(--tx);background:var(--card)}
+  #btabs button.on,#btabs button.on:hover{background:var(--priBg);color:#ffffff;font-weight:700}
+  #btabs button.on::after{display:none}
+  #btabs button.dim,.btabs.chips button.zero-chip{opacity:.4}
+  .btabs.chips button{height:30px;padding:0 12px;border-radius:8px;font-size:12.5px;border:none;background:var(--card);color:var(--mut);font-weight:600}
+  .btabs.chips button:hover{color:var(--tx);background:var(--surface)}
+  .btabs.chips button.on,.btabs.chips button.on:hover{background:var(--priBg);color:#ffffff}
+
+  .gsearch-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:0 0 14px;padding:9px 14px;border-radius:10px;
+    background:var(--accSoft);border:none;
+    color:var(--tx);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;
+  }
+  mark.qhl{background:#fde047;color:#111318;padding:0 3px;border-radius:4px;font-weight:700}
+
+  /* 区块标题 */
+  h2{
+    font-size:14.5px;font-weight:700;letter-spacing:-.01em;color:var(--tx);
+    margin:18px 0 10px;display:flex;align-items:center;gap:8px;
+  }
+  h2 .cnt{font-size:12.5px;color:var(--mut);font-weight:500;font-variant-numeric:tabular-nums}
+  .h2ops{display:flex;gap:6px;align-items:center;margin-left:auto}
+  .h2ops button{height:28px;padding:0 11px;font-size:12px;color:var(--mut)}
+
+  /* ─── 待投递：桌面双栏分屏（无外描边实色双板） ─── */
+  .md-shell{display:grid;grid-template-columns:minmax(310px,380px) minmax(0,1fr);gap:16px;align-items:start}
+  .md-shell.md-compact{grid-template-columns:minmax(280px,340px) minmax(0,560px);max-width:916px}
+  .md-shell.md-compact .md-list-col,.md-shell.md-compact .md-detail-col{max-height:none}
+  .md-list-col{
+    background:var(--card);border:none;border-radius:14px;
+    overflow:hidden;display:flex;flex-direction:column;
+    max-height:calc(100vh - 188px);overflow-y:auto;padding-bottom:6px;
+    scrollbar-width:thin;scrollbar-color:var(--bdStrong) transparent;
+  }
+  .md-sec-hd{
+    position:sticky;top:0;z-index:2;
+    padding:11px 16px;font-size:12px;font-weight:700;color:var(--mut);
+    background:var(--surface);border-bottom:none;margin-bottom:4px;
+    display:flex;align-items:center;justify-content:space-between;
+    font-variant-numeric:tabular-nums;
+  }
+  .md-item{
+    position:relative;padding:11px 13px 11px 15px;margin:2px 6px;border:none;border-radius:10px;
+    cursor:pointer;transition:background-color .13s var(--ease);
+    display:flex;flex-direction:column;gap:5px;outline:none;
+  }
+  .md-item:hover{background:var(--hov)}
+  .md-item:focus-visible{box-shadow:inset 0 0 0 2px var(--acc)}
+  .md-item.sel{background:color-mix(in srgb,var(--acc) 10%,var(--elev));box-shadow:inset 4px 0 0 var(--acc),var(--shadow-sm)}
+  .md-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+  .md-co-wrap{display:flex;align-items:baseline;gap:7px;min-width:0;overflow:hidden}
+  .md-no{font-size:11.5px;font-weight:600;color:var(--mut2);font-variant-numeric:tabular-nums;flex:none}
+  .md-co{font-size:14px;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+  .md-item.sel .md-co{color:var(--accTx);font-weight:700}
+  .md-item-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;font-size:12.5px;color:var(--mut)}
+  .md-job-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+  .md-item-sub .rsal{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0;text-align:right}
+  .md-badges{display:inline-flex;align-items:center;gap:5px;flex:none;font-variant-numeric:tabular-nums}
+  .md-pill{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface);border:none;color:var(--mut);white-space:nowrap}
+  .md-pill.urg{background:var(--dropBg);color:var(--dropTx);font-weight:700}
+  .md-pill.pz{background:var(--pauseBg);color:var(--pauseTx)}
+
+  /* 右栏常驻详情面板（实色底座 + 实色顶底色带，零描边） */
+  .md-detail-col{
+    position:sticky;top:68px;
+    background:var(--card);border:none;border-radius:14px;
+    max-height:calc(100vh - 92px);display:flex;flex-direction:column;overflow:hidden;
+  }
+  .dp-head{
+    flex:none;padding:18px 22px 16px;border-bottom:none;background:var(--surface);
+    display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  }
+  .dp-title-wrap{min-width:0;flex:1}
+  .dp-co,.dp-title{font-size:20px;font-weight:800;letter-spacing:-.025em;color:var(--tx);line-height:1.25;margin:0}
+  .dp-unit,.dp-sub{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.45;font-weight:500}
+  .dp-meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+  .dp-head-ops,.dp-tools{display:inline-flex;align-items:center;gap:6px;flex:none}
+  .dp-close{display:none}
+  .dp-body{padding:18px 22px;overflow-y:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin;scrollbar-color:var(--bdStrong) transparent}
+  .dp-sec-title{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.02em;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .dp-foot{
+    padding:14px 22px;border-top:none;background:var(--surface);
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .dp-empty{padding:56px 24px;text-align:center;color:var(--mut);font-size:13.5px}
+  .md-backdrop{display:none}
+
+  @media (max-width:1023px){
+    .md-shell{grid-template-columns:1fr}
+    .md-list-col{max-height:none;overflow:visible}
+    .md-detail-col{
+      position:fixed;top:0;right:0;bottom:0;width:min(540px,100vw);max-height:100vh;
+      z-index:55;border-radius:0;border:none;
+      box-shadow:var(--shadow-md);transform:translateX(102%);
+      transition:transform .2s var(--ease);pointer-events:none;
+    }
+    .md-detail-col.drawer-open{transform:translateX(0);pointer-events:auto}
+    .dp-close{display:inline-flex}
+    .md-backdrop.show{
+      display:block;position:fixed;inset:0;z-index:52;
+      background:rgba(0,0,0,.55);
+    }
+  }
+
+  /* 蓝色实心主行动条（去投递 / 复制邮箱） */
+  .entry-zone{display:flex;flex-direction:column;gap:8px}
+  .entry-bar{
+    display:flex;flex-direction:column;gap:8px;padding:13px 15px;border-radius:12px;
+    border:none;background:var(--elev);box-shadow:var(--shadow-sm);
+  }
+  .entry-bar.is-sub{padding:10px 13px;background:var(--elev);box-shadow:none}
+  .eb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+  .eb-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+  .eb-cta{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    height:36px;padding:0 18px;border-radius:9px;font-size:13.5px;font-weight:800;
+    text-decoration:none;border:none;cursor:pointer;white-space:nowrap;
+    background:var(--ctaBg);color:var(--ctaTx);
+    transition:background-color .14s var(--ease),transform .08s;
+  }
+  .eb-cta:hover{background:var(--ctaHov);color:var(--ctaTx);text-decoration:none}
+  .eb-cta:active{background:var(--ctaAct);transform:translateY(1px)}
+  .entry-bar.is-sub .eb-cta{
+    height:30px;padding:0 12px;font-size:12.5px;font-weight:600;
+    background:var(--btnBg);border:none;color:var(--tx);
+  }
+  .entry-bar.is-sub .eb-cta:hover{background:var(--btnHov);color:var(--tx)}
+  .eb-info{min-width:0;flex:1}
+  .eb-row1{display:flex;align-items:center;gap:6px;min-width:0}
+  .eb-tag{flex:none;font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--surface);border:none;color:var(--mut)}
+  .eb-title{font-size:14px;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eb-host{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .eb-acts{display:inline-flex;align-items:center;gap:6px;flex:none}
+  .eb-icon{
+    width:34px;height:34px;padding:0;border-radius:9px;border:none;
+    background:var(--btnBg);color:var(--mut);display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;text-decoration:none;transition:background-color .14s,color .14s;
+  }
+  .eb-icon:hover{background:var(--btnHov);color:var(--tx);text-decoration:none}
+  .eb-icon svg,.eb-ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .eb-ic{width:34px;height:34px;border-radius:9px;background:var(--surface);border:none;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .eb-note{display:flex;align-items:flex-start;gap:6px;font-size:12px;color:var(--mut);padding-top:8px;border-top:none;background:var(--card);border-radius:8px;padding:8px 10px;line-height:1.5}
+  .eb-note .ic{flex:none;margin-top:2px}
+  .entry-refs{display:flex;flex-wrap:wrap;gap:6px 14px;padding:2px 2px 0;font-size:12px;color:var(--mut)}
+  .entry-refs a{color:var(--mut);text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+  .entry-refs a:hover{color:var(--accTx);text-decoration:underline}
+
+  /* 详情内区块：实色提亮卡片，零外描边 */
+  .intro,.notes{
+    border:none;background:var(--elev);border-radius:12px;
+    padding:14px 16px;font-size:13px;line-height:1.65;color:var(--tx);margin:0;
+    box-shadow:var(--shadow-sm);
+  }
+  .intro{display:flex;gap:10px;align-items:flex-start}
+  .intro .ic{color:var(--accTx);margin-top:2px;flex:none}
+  .notes .nlab{font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px;display:inline-flex;align-items:center;gap:5px}
+  .job{
+    border:none;background:var(--elev);border-radius:12px;
+    padding:15px 17px;margin:0 0 10px;box-shadow:var(--shadow-sm);
+  }
+  .job:last-child{margin-bottom:0}
+  .job .t{font-size:15px;font-weight:700;color:var(--tx)}
+  .job .m{font-size:12.5px;color:var(--mut);margin-left:6px}
+  .job .d{font-size:13px;color:var(--mut);line-height:1.65;margin-top:8px}
+  .job .d.rt-full,.notes .descr.rt-full{font-size:13.5px;color:var(--tx);line-height:1.75;margin-top:10px;white-space:normal}
+  .clampwrap:not(.open) .rt-full{display:none}
+  .clampwrap.open .rt-preview{display:none}
+  .rt-preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+  .rt-body{display:flex;flex-direction:column;gap:10px;white-space:normal;word-break:break-word}
+  .rt-sec{display:flex;flex-direction:column;gap:6px}
+  .rt-sec+.rt-sec{padding-top:10px;border-top:1px solid var(--surface)}
+  .rt-sec-hd{display:inline-flex;align-items:center;align-self:flex-start;font-size:12px;font-weight:700;color:var(--accTx);background:var(--accSoft);padding:2px 8px;border-radius:6px;letter-spacing:.01em}
+  .rt-p{margin:0;line-height:1.75}
+  .rt-ol,.rt-ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+  .rt-ol li{display:flex;gap:8px;align-items:baseline;line-height:1.75}
+  .rt-ol .rt-num{flex:none;min-width:18px;font-size:12px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+  .rt-ul li{position:relative;padding-left:13px;line-height:1.75}
+  .rt-ul li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:var(--mut2)}
+  .rt-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .rt-tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:6px;background:var(--surface);color:var(--tx);font-size:12.5px;line-height:1.55}
+  .rt-lbl{display:inline-block;font-weight:700;color:var(--tx);background:var(--elev);padding:1px 7px;border-radius:5px;font-size:12px;margin-right:6px;vertical-align:1px}
+  .job .rt-lbl,.notes .rt-lbl{background:var(--surface)}
+  .job .ops{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
+  .job-entry{
+    display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:4px 11px;
+    border-radius:7px;font-size:12px;font-weight:600;border:none;
+    background:var(--accSoft);color:var(--accTx);text-decoration:none;
+  }
+  .job-entry:hover{background:var(--priBg);color:#ffffff;text-decoration:none}
+
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+  .tag{
+    background:var(--surface);border:none;color:var(--mut);
+    font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;
+  }
+  /* 像素君 P1：静态阶段标签中性化（文字+圆点），把鲜明色相让给紧急度与操作 */
+  .dst.stc-投递中,.st-投递中{color:var(--tx)}
+  .dst.stc-面试,.st-面试{color:var(--tx)}
+  .dst.stc-笔试,.st-笔试{color:var(--mut)}
+  .dst.stc-未通过,.st-未通过{color:var(--mut2)}
+  .dst.stc-暂缓{color:var(--mut)}
+  .tag.hot{background:var(--dropBg);color:var(--dropTx);font-weight:600}
+  /* P1-4 时间线类型标签中性化，把色相留给左侧紧急色条与右侧倒计时胶囊 */
+  .tag.tyc-deadline,.tag.tyc-interview,.tag.tyc-ai,.tag.tyc-exam-online,.tag.tyc-exam-offline,.tag.tyc-assess,.tag.tyc-talk,.tag.tyc-todo{background:var(--surface);color:var(--mut);font-weight:600}
+  .smeta2 .tag .ic{display:none}
+  .wtag{background:var(--pauseBg);color:var(--pauseTx);border:none}
+  .wtag.crit{background:var(--dropBg);color:var(--dropTx)}
+  .wtag.amb{background:var(--pauseBg);color:var(--pauseTx)}
+  .dlbadge{background:var(--surface);color:var(--mut);border:none}
+  .dlbadge.dlurg{background:var(--dropBg);color:var(--dropTx);font-weight:700}
+  /* P2-2 倒计时胶囊强化，展开箭头弱化 */
+  .cdpill{border:none;background:var(--ev-blue-bg);color:var(--ev-blue-tx);padding:3px 10px;font-size:12px;font-weight:700;border-radius:999px}
+  .cdpill.u0{background:var(--dropSolid);color:#ffffff}
+  .cdpill.u1{background:var(--pauseBg);color:var(--pauseTx)}
+  .rchev{color:var(--mut2);opacity:.5;margin-left:4px;transition:opacity .14s,color .14s}
+  .rhead:hover .rchev,.rrow.open .rchev{opacity:1;color:var(--tx)}
+  .badge.pause{background:var(--pauseBg);border:none;color:var(--pauseTx);font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px}
+  .salchip{
+    display:inline-flex;align-items:center;gap:4px;white-space:nowrap;vertical-align:middle;
+    background:var(--salbg);border:none;color:var(--saltx);
+    font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;
+  }
+  .salchip.mut{background:var(--surface);color:var(--mut);font-weight:500}
+
+  /* 其它列表页（全部已投 / 面试 / 笔试 / 冲刺）实色无外描边 */
+  .rlist{
+    background:var(--card);border:none;border-radius:14px;
+    overflow:hidden;box-shadow:none;padding:4px 0;
+  }
+  .rrow{border:none;background:transparent}
+  .rrow+.rrow{border-top:none}
+  .rhead{
+    grid-template-columns:minmax(0,1fr) auto 18px;
+    padding:12px 16px;min-height:54px;border:none;margin:2px 6px;border-radius:10px;
+    transition:background-color .13s var(--ease);
+  }
+  .crow .rhead,.rgrow .rhead{grid-template-columns:minmax(0,1fr) 148px auto 18px}
+  @media (max-width:760px){.rhead{grid-template-columns:minmax(0,1fr) auto 16px}.crow .rhead,.rgrow .rhead{grid-template-columns:minmax(0,1fr) auto 16px}}
+  .rhead:hover{background:var(--hov)}
+  .rrow.open>.rhead{background:var(--surface);border-bottom:none}
+  .rno,.md-no{display:none}
+  .rco{font-size:14px;font-weight:700;color:var(--tx);letter-spacing:-.01em}
+  .runit{font-size:12.5px;color:var(--mut)}
+  .rjobline{font-size:12.5px;color:var(--mut);margin-top:2px}
+  .rjobline b{color:var(--tx);font-weight:600}
+  .rsal{font-size:12.5px;font-weight:700;color:var(--saltx);font-variant-numeric:tabular-nums}
+  .rsal.mut{color:var(--mut);font-weight:400}
+  .rbody{background:var(--elev);margin:4px 10px 8px;border-radius:10px;border:none;padding:14px 18px 16px 20px}
+  .rbody .rfoot{border-top:none;padding-top:10px}
+  /* P0-3 阶段摘要胶囊 & P1-1 中性删除按钮降噪 & P1-2 表格单行折叠 & P1-3 小数据集紧凑布局 */
+  .stage-line{display:flex;align-items:center;gap:8px;margin-top:4px;min-width:0;flex-wrap:wrap}
+  .stage-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:7px;font-size:11.5px;font-weight:600;flex:none;background:var(--surface);color:var(--tx);border:1px solid var(--bd)}
+  .stage-chip::before{content:"";width:6px;height:6px;border-radius:50%;flex:none}
+  .stage-chip.iv::before{background:var(--ev-blue-tx)}
+  .stage-chip.ts::before{background:var(--pauseSolid)}
+  .stage-sum{font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+  .stage-detail-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--tx)}
+  .stage-detail-list li{display:flex;gap:8px;align-items:baseline;line-height:1.55}
+  .stage-detail-list .sd-k{color:var(--mut);flex:none;font-size:12px;font-weight:600}
+  button.row-del{background:transparent;color:var(--mut2);opacity:.32;padding:5px;border-radius:7px;transition:opacity .14s,background-color .14s,color .14s}
+  tr:hover button.row-del,.rjob:hover button.row-del,button.row-del:focus-visible{opacity:1;color:var(--mut)}
+  .dp-head-ops button.row-del{opacity:.85;color:var(--mut)}
+  button.row-del:hover{background:var(--dropBg);color:var(--dropTx);opacity:1}
+  .td-clip{max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+  tr.tr-exp .td-clip{white-space:normal;word-break:break-word}
+  .compact-panel{max-width:720px}
+  /* P0-2 全站主从右详情通用区块 */
+  .dp-kv{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px 12px;font-size:13px;padding:14px 16px;border-radius:12px;background:var(--surface);margin-bottom:14px}
+  .dp-kv .dk{color:var(--mut);font-weight:600}
+  .dp-kv .dv{color:var(--tx);word-break:break-word;line-height:1.6}
+  .dp-block{padding:16px 18px;border-radius:12px;background:var(--surface);margin-bottom:14px;font-size:13.5px;line-height:1.75;color:var(--tx);word-break:break-word}
+  .dp-block-lbl{font-size:12px;font-weight:700;color:var(--mut);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+  .md-ex-why{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
+  .md-chev{color:var(--mut2);opacity:.5;flex:none;display:inline-flex;align-items:center}
+  .md-chev .ic{transform:rotate(-90deg)}
+  .md-item:hover .md-chev,.md-item.sel .md-chev{opacity:1;color:var(--accTx)}
+  .md-sec-hd .mini-btn{padding:2px 8px;font-size:11.5px;height:24px;border-radius:6px}
+  .rjob{
+    padding:12px 0;border-top:none;border-bottom:1px solid var(--card);
+    display:grid;grid-template-columns:86px minmax(0,1fr) auto auto;gap:10px;align-items:start;
+  }
+  .rjob:last-child{border-bottom:none}
+  .jdtoggle{background:none;border:none;padding:2px 0;margin-top:4px;color:var(--accTx);font-size:12px;font-weight:600;cursor:pointer}
+  .jdbody{margin-top:8px;padding:14px 16px;border-radius:10px;background:var(--surface);font-size:13px;line-height:1.75;color:var(--tx);word-break:break-word}
+  .jdate{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+  .dltag{
+    display:inline-flex;align-items:center;gap:4px;
+    background:var(--surface);border:none;color:var(--mut);
+    border-radius:999px;font-size:12px;font-weight:600;padding:2px 9px;font-variant-numeric:tabular-nums;
+  }
+  .dltag.urg{background:var(--dropBg);color:var(--dropTx);font-weight:700}
+  .rmeta .jt,.rmeta .rstats{
+    background:var(--surface);border:none;color:var(--mut);
+    border-radius:999px;font-size:12px;font-weight:600;padding:2px 9px;font-variant-numeric:tabular-nums;
+  }
+  .rmeta .pz{background:var(--pauseBg);border:none;color:var(--pauseTx);border-radius:999px;font-size:12px;font-weight:600;padding:2px 9px}
+  .rgrow .rmeta .dltag{border-left:none;padding-left:9px}
+  select.stsel{border:none;background:var(--surface);padding:3px 10px 3px 20px}
+  select.stsel:hover{background:var(--hov)}
+
+  /* 表格页（备选 / 已排除 / 待投线索）实色无外描边 */
+  .tblwrap{
+    overflow-x:auto;border:none;border-radius:14px;
+    background:var(--card);box-shadow:none;-webkit-overflow-scrolling:touch;
+  }
+  table{border:none;border-radius:0;background:transparent;width:100%;border-collapse:collapse}
+  th{
+    background:var(--surface);color:var(--mut);font-size:12px;font-weight:700;
+    padding:11px 14px;border-bottom:none;text-align:left;
+  }
+  td{
+    padding:11px 14px;border-bottom:1px solid var(--surface);
+    font-size:13px;color:var(--tx);vertical-align:top;
+  }
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover td,table tr:not(:first-child):hover td{background:var(--hov)}
+  .verify-bar{
+    display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+    padding:12px 14px;margin:0 0 12px;border-radius:12px;
+    background:var(--card);border:none;
+  }
+  .llchip{
+    background:var(--card);border:none;border-radius:9px;
+    padding:6px 11px;font-size:12.5px;font-weight:600;transition:background-color .14s;
+  }
+  .llchip:hover{background:var(--surface);text-decoration:none}
+
+  /* 弹窗 & 表单（无描边实色块面） */
+  #form-area:not(:empty),#sform-area:not(:empty){
+    align-items:center;background:rgba(0,0,0,.62);backdrop-filter:none;
+  }
+  /* P1-3 统一三个表单弹窗宽度、78vh 最大高度、内部滚动与固定底栏 */
+  #form-area .card.frm,#sform-area .card.frm{
+    width:min(620px,calc(100vw - 32px));max-height:78vh;
+    display:flex;flex-direction:column;
+    border-radius:16px;border:none;box-shadow:var(--shadow-md);
+    padding:20px 24px;margin:auto 0;background:var(--card);
+  }
+  #form-area .fbody,#sform-area .fbody{overflow-y:auto;flex:1;min-height:0;padding-right:4px}
+  .frm input,.frm textarea,.frm select{
+    border-radius:9px;border:none;background:var(--inpBg);
+    color:var(--tx);padding:9px 11px;font-size:13.5px;
+    transition:background-color .14s,box-shadow .14s;
+  }
+  .frm input:focus,.frm textarea:focus,.frm select:focus{
+    outline:none;background:var(--elev);box-shadow:0 0 0 2px var(--acc);
+  }
+  .frm label{font-size:12.5px;font-weight:600;color:var(--mut)}
+  .frm .jobrow{border:none;background:var(--elev);border-radius:10px;padding:12px 14px;margin:8px 0}
+  .moreopts{border:none;background:var(--surface);border-radius:10px;padding:10px 12px}
+  .fhead{flex:none;border-bottom:none;padding-bottom:10px;margin-bottom:10px}
+  .fhead h3{font-size:16.5px;font-weight:800;letter-spacing:-.015em;color:var(--tx)}
+  .frow{flex:none;border-top:1px solid var(--surface);padding-top:14px;margin-top:14px;display:flex;gap:8px;align-items:center;justify-content:flex-end}
+  .confirm-dlg{max-width:420px;width:100%}
+  .confirm-msg{font-size:14px;line-height:1.6;color:var(--tx);margin:4px 0 18px}
+  .sdetail .fhead{padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--surface)}
+  .sd-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:7px;font-size:12px;font-weight:700;border:none}
+  .sd-cd{font-size:12px;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
+  .sd-co{font-size:13px;color:var(--mut);margin-top:2px;font-weight:500}
+  .sd-title{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--tx);margin:4px 0 12px;line-height:1.38}
+  .sd-meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mut);margin-bottom:16px;align-items:center;font-variant-numeric:tabular-nums}
+  .sd-meta span{display:inline-flex;align-items:center;gap:5px}
+  .sd-desc{font-size:13.5px;line-height:1.78;color:var(--tx);padding:16px 20px;border-radius:12px;border:none;background:var(--elev);margin-bottom:14px;word-break:break-word}
+  .sd-desc p{margin:0}
+  .sd-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  .sd-list li{position:relative;padding-left:14px;line-height:1.75}
+  .sd-list li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--mut2)}
+  .sd-lbl{display:inline-block;font-weight:700;color:var(--tx);margin-right:6px;padding:1px 6px;border-radius:5px;background:var(--surface);font-size:12px;vertical-align:1px}
+  .sd-sublist{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;color:var(--tx)}
+  .sd-sublist li{padding-left:12px;line-height:1.7}
+  .sd-sublist li::before{width:4px;height:4px;top:10px;background:var(--bdStrong)}
+  .sd-links{display:flex;flex-direction:column;gap:8px;margin-top:4px;padding:2px 2px 4px}
+  .sd-links .iline{margin:0;line-height:1.6}
+  .toast{
+    border-radius:999px;border:none;box-shadow:var(--shadow-md);
+    background:var(--tx);color:var(--bg);padding:9px 18px;font-size:13px;font-weight:600;
+    transform:translate(-50%,8px);transition:opacity .18s,transform .18s var(--ease);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* 日程表：实色无外描边 + 纯实色日程色块 */
+  .acal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px}
+  .acal-mtitle{font-size:20px;font-weight:800;letter-spacing:-.025em;color:var(--tx);font-variant-numeric:tabular-nums}
+  .acal-nav{display:inline-flex;align-items:center;gap:6px}
+  .acal-nav button{height:32px;padding:0 12px;font-size:12.5px}
+  .acal{background:var(--card);border:none;border-radius:14px;overflow-x:auto}
+  .acal-head{display:grid;grid-template-columns:56px repeat(7,minmax(0,1fr));border-bottom:none;background:var(--surface)}
+  .acal-dh{display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 6px;border-left:1px solid var(--card)}
+  .acal-dwk{font-size:12px;color:var(--mut);font-weight:600}
+  .acal-dnum{min-width:26px;height:26px;padding:0 5px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700;color:var(--tx);font-variant-numeric:tabular-nums}
+  .acal-dh.is-today .acal-dwk{color:var(--accTx);font-weight:700}
+  .acal-dh.is-today .acal-dnum{background:var(--todayBg);color:var(--todayTx)}
+  .acal-allday{display:grid;grid-template-columns:56px repeat(7,minmax(0,1fr));border-bottom:1px solid var(--surface);background:var(--card)}
+  .acal-adlab{font-size:11.5px;color:var(--mut);font-weight:600;display:flex;align-items:center;justify-content:flex-end;padding:6px 8px}
+  .acal-adcol{border-left:1px solid var(--surface);padding:4px;display:flex;flex-direction:column;gap:3px;min-height:30px;min-width:0}
+  .acal-adpill,.mcal-pill{
+    display:block;width:100%;text-align:left;border:none;border-radius:7px;
+    padding:4px 8px;font-size:11.5px;font-weight:700;line-height:1.35;height:auto;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;
+    transition:filter .12s,transform .08s;
+  }
+  .acal-adpill:hover,.mcal-pill:hover{filter:brightness(.94)}
+  .acal-scroll{overflow-y:auto;max-height:644px}
+  .acal-body{display:grid;grid-template-columns:56px minmax(0,1fr);position:relative}
+  .acal-gutter{position:relative;background:var(--card)}
+  .acal-hr{position:absolute;left:0;right:0;font-size:11px;color:var(--mut2);text-align:right;padding:0 8px;transform:translateY(-50%);font-variant-numeric:tabular-nums}
+  .acal-nowtag{position:absolute;right:6px;transform:translateY(-50%);background:var(--danger);color:var(--tagOnDanger);font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:5px;font-variant-numeric:tabular-nums;z-index:5;box-shadow:0 0 0 2px var(--card)}
+  .acal-cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:100%}
+  .acal-col{position:relative;border-left:1px solid var(--surface);height:100%;background:repeating-linear-gradient(to bottom,transparent 0,transparent 45px,var(--surface) 45px,var(--surface) 46px)}
+  .acal-col.is-today{background-color:color-mix(in srgb,var(--acc) 7%,var(--card))}
+  .acal-ev{
+    position:absolute;border-radius:8px;padding:5px 8px 5px 10px;font-size:11.5px;
+    line-height:1.32;overflow:hidden;cursor:pointer;z-index:2;border:none;
+    box-shadow:inset 3px 0 0 currentColor,0 1px 2px rgba(0,0,0,.06);
+    text-align:left;display:block;height:auto;white-space:normal;
+    transition:filter .12s;
+  }
+  .acal-ev:hover{filter:brightness(.94)}
+  .acal-evt{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acal-evs{font-size:11px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acal-evtm{font-size:10.5px;opacity:.8;font-variant-numeric:tabular-nums;margin-top:1px}
+  .acal-nowline{position:absolute;left:0;right:0;height:2px;background:var(--danger);z-index:4;pointer-events:none}
+  .acal-nowline::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:999px;background:var(--danger)}
+  .mcal{background:var(--card);border:none;border-radius:14px;overflow-x:auto}
+  .mcal-head{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:none;background:var(--surface)}
+  .mcal-head div{padding:9px 10px;font-size:12px;font-weight:700;color:var(--mut);text-align:right}
+  .mcal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+  .mcal-day{min-height:94px;padding:6px;border-right:1px solid var(--surface);border-bottom:1px solid var(--surface);display:flex;flex-direction:column;gap:3px;min-width:0;cursor:pointer;transition:background-color .12s}
+  .mcal-day:nth-child(7n){border-right:none}
+  .mcal-day:hover{background:var(--hov)}
+  .mcal-day.other{opacity:.4}
+  .mcal-day.sel{background:var(--accSoft)}
+  .mcal-num{display:flex;justify-content:flex-end;margin-bottom:2px}
+  .mcal-num span{min-width:22px;height:22px;border-radius:999px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+  .mcal-day.today .mcal-num span{background:var(--todayBg);color:var(--todayTx)}
+  .acal-ev.ev-blue,.acal-adpill.ev-blue,.mcal-pill.ev-blue,.sd-badge.ev-blue{background:var(--ev-blue-bg);color:var(--ev-blue-tx)}
+  .acal-ev.ev-green,.acal-adpill.ev-green,.mcal-pill.ev-green,.sd-badge.ev-green{background:var(--ev-green-bg);color:var(--ev-green-tx)}
+  .acal-ev.ev-amber,.acal-adpill.ev-amber,.mcal-pill.ev-amber,.sd-badge.ev-amber{background:var(--ev-amber-bg);color:var(--ev-amber-tx)}
+  .acal-ev.ev-red,.acal-adpill.ev-red,.mcal-pill.ev-red,.sd-badge.ev-red{background:var(--ev-red-bg);color:var(--ev-red-tx)}
+
+  /* 页脚 */
+  .foot{border-top:none;margin-top:28px;padding-top:12px;font-size:12px;color:var(--mut2)}
+
+  @media (max-width:900px){
+    .hinner{padding:0 14px;gap:8px}
+    main{padding:12px 14px 48px}
+    .hsearch{width:160px}
+    .hsearch:focus-within{width:200px}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .acal-head,.acal-allday,.acal-body,.mcal-head,.mcal-grid{min-width:660px}
+    .hsearch{display:none}
+  }
+
+  /* 刷新平滑过渡动效与系统减弱动态 */
+  @keyframes qzSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  @keyframes qzBar{from{transform:scaleX(0)}to{transform:scaleX(.85)}}
+  @keyframes qzFadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  #refreshbtn.spinning{color:var(--accTx)}
+  #refreshbtn.spinning .ic{animation:qzSpin .55s linear infinite}
+  body.reloading::before{content:"";position:fixed;left:0;right:0;top:0;height:2px;z-index:99;background:var(--acc);transform-origin:left center;animation:qzBar .18s ease-out forwards}
+  body.reloading main{opacity:.42;transform:translateY(3px);transition:opacity .15s ease,transform .15s ease}
+  body.just-reloaded main{animation:qzFadeIn .22s var(--ease)}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body data-view="board">
+<header>
+<div class="row hinner">
+<h1 style="display:inline-flex;align-items:center;gap:8px"><svg width="24" height="24" viewBox="0 0 1024 1024" aria-hidden="true" style="flex:none;border-radius:6px"><defs><linearGradient id="qzBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#eef2f9"/></linearGradient><linearGradient id="qzBody" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient><linearGradient id="qzFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/></linearGradient><linearGradient id="qzOk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/></linearGradient><linearGradient id="qzClasp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect x="48" y="48" width="928" height="928" rx="212" fill="url(#qzBg)" stroke="#d8e0ef" stroke-width="14"/><path d="M396 346V282c0-32 26-58 58-58h116c32 0 58 26 58 58v64" fill="none" stroke="#2563eb" stroke-width="48" stroke-linecap="round"/><rect x="204" y="336" width="616" height="456" rx="76" fill="url(#qzBody)"/><path d="M204 412c0-42 34-76 76-76h464c42 0 76 34 76 76v74c0 22-16 40-38 46l-240 42c-20 4-40 4-60 0l-240-42c-22-6-38-24-38-46z" fill="url(#qzFlap)"/><rect x="468" y="526" width="88" height="68" rx="22" fill="url(#qzClasp)"/><rect x="494" y="548" width="36" height="24" rx="10" fill="#fff" fill-opacity=".85"/><circle cx="760" cy="738" r="122" fill="#fff"/><circle cx="760" cy="738" r="100" fill="url(#qzOk)"/><path d="M720 740l30 30 56-60" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/></svg>秋招工作台 · Demo</h1>
+<span class="tabs">
+<button id="tab-board" class="on" aria-current="page" onclick="show('board')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>投递看板</button>
+<button id="tab-sched" onclick="show('sched')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>日程表</button>
+</span>
+<span style="flex:1"></span>
+<div class="htools">
+<div class="hsearch"><svg class="sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input class="search" id="bq" type="search" aria-label="全站搜索" placeholder="搜索公司 / 岗位 / 城市" oninput="Q=this.value;if(document.body.dataset.view!=='board')show('board');applySearch()"></div>
+<button class="primary" onclick="openCardForm()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新增</button>
+<button id="undobtn" class="icbtn" title="撤回" aria-label="撤回" onclick="undoLast()" disabled style="opacity:.45"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+<button id="redobtn" class="icbtn" title="恢复" aria-label="恢复" onclick="redoLast()" disabled style="opacity:.45"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+<button id="refreshbtn" class="icbtn" title="刷新页面（⌘R）" aria-label="刷新页面" onclick="refreshPage()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+<details class="hmenu">
+<summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>数据</summary>
+<div class="hmenu-pop">
+<button title="本地浏览器存储 · 可导出当前演示数据 JSON" onclick="this.closest('details').open=false;exportData()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>导出备份 JSON</button>
+<button onclick="this.closest('details').open=false;document.getElementById('importfile').click()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>导入数据 JSON</button>
+<button onclick="this.closest('details').open=false;resetDemoData()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>重置演示数据</button>
+<button onclick="this.closest('details').open=false;exportIcs()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>导出日程 .ics</button>
+</div>
+</details>
+<input type="file" id="importfile" accept=".json,application/json" style="display:none" onchange="importData(this)">
+<button class="themebtn" onclick="cycleTheme()"></button>
+</div>
+</div>
+</header>
+<main>
+<div id="view-board">
+<div class="stats">
+<div class="stat c1" onclick="setBTab('apply')"><div class="lab" id="st-openlab">待投递（家）</div><div class="num" id="st-open">–</div></div>
+<div class="stat c2" onclick="setBTab('records')"><div class="lab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>累计已投（条）</div><div class="num" id="st-rec">–</div></div>
+<div class="stat c3" onclick="setBTab('interview')" title="按「已投记录」的状态累计统计（含已结束）；下方「面试中 / 笔试中」页签为当前待办队列"><div class="lab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>历史笔试+面试 · 含已结束（条）</div><div class="num" id="st-exam">–</div></div>
+</div>
+<nav class="btabs" id="btabs"></nav>
+<div id="gsearch-bar" class="gsearch-bar" aria-live="polite" style="display:none"></div>
+<div id="form-area"></div>
+<section class="panel" id="panel-apply"></section>
+<section class="panel" id="panel-leads" style="display:none"></section>
+    <section class="panel" id="panel-interview" style="display:none"></section>
+    <section class="panel" id="panel-test" style="display:none"></section>
+    <section class="panel" id="panel-rush" style="display:none"></section>
+    <section class="panel" id="panel-records" style="display:none"></section>
+<section class="panel" id="panel-verify" style="display:none"></section>
+<section class="panel" id="panel-excluded" style="display:none"></section>
+<p id="global-nores" class="nores mut" style="display:none">全部分类均没有匹配的条目</p>
+</div>
+<div id="view-sched" style="display:none">
+<div id="sform-area"></div>
+<div id="sched-main"></div>
+</div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="qz-seed" type="application/json">{"version": 1, "savedAt": "2026-12-06T08:00:00.000Z", "cards": [{"id": 101, "company": "星河智媒科技", "unit": "AIGC 创作工具事业部", "deadline": "2026-12-08", "rolling": false, "descr": "主打移动端短视频剪辑与 AI 创作工具，2027 届产品岗含 AI 创作与增长两个方向，简历筛选较快。", "intro": "聚焦全球影像创作工具与多模态内容生成引擎，核心产品覆盖短视频剪辑、AI 字幕与智能成片。", "tags": ["12-08 截止", "AI 影像工具", "可投 2 岗"], "jobs": [{"title": "AI 产品经理（创作工具方向）", "meta": "杭州 / 上海 · 本科及以上 · 2027届", "desc": "负责智能字幕、AI 成片与素材理解等核心创作链路的需求定义、交互原型与效果评估；有 AI 产品 Demo 或短视频剪辑深度使用经验优先。", "salary": "参考：22-30k·15薪"}, {"title": "增长产品经理（创作者生态）", "meta": "杭州 · 本科及以上 · 2027届", "desc": "负责创作者模板社区的冷启动、新手引导与付费转化漏斗优化，通过 A/B 实验提升核心留存指标。", "salary": "参考：20-26k·15薪"}], "links": [{"before": "校招官网：", "text": "星河智媒 2027 校招主站（示例）", "href": "#demo-apply-xinghe", "after": "（支持 2 个志愿）"}]}, {"id": 102, "company": "极光数科集团", "unit": "大模型应用与效率工具部", "deadline": "2026-12-10", "rolling": false, "descr": "个人知识库与智能文档助手业务线，重点考察对工作流拆解与 AI 幻觉兜底交互的理解。", "intro": "面向个人与中小团队的协同办公与智能文档平台，日活千万级。", "tags": ["12-10 截止", "效率工具", "支持内推"], "jobs": [{"title": "AI 产品经理（智能文档与 Agent）", "meta": "北京 · 硕士优先 · 2027届", "desc": "设计文档总结、多文件检索与结构化抽取的交互流程，构建评测集与 Badcase 归因机制。", "salary": "参考：24-32k·16薪"}, {"title": "商业化策略产品经理", "meta": "北京 / 深圳 · 本科及以上 · 2027届", "desc": "负责 AI 会员权益分层、额度消耗策略与试用转化链路设计。", "salary": "参考：20-28k·15薪"}], "links": [{"before": "网申入口：", "text": "极光数科校招门户（示例）", "href": "#demo-apply-jiguang", "after": ""}]}, {"id": 103, "company": "云帆互动娱乐", "unit": "内容社区与创作者平台", "deadline": "2026-12-15", "rolling": false, "descr": "中长视频与图文社区，校招笔试偏产品设计与数据分析，无硬性代码要求。", "intro": "年轻向兴趣内容社区，覆盖科技、影视、生活与数字创作等多个垂类。", "tags": ["12-15 截止", "内容社区"], "jobs": [{"title": "创作者工具产品经理", "meta": "上海 · 本科及以上 · 2027届", "desc": "优化 UP 主投稿后台、封面标题辅助生成与数据复盘看板，降低中腰部作者持续产出成本。", "salary": "参考：21-28k·14薪"}], "links": [{"before": "官网投递：", "text": "云帆校招岗位列表（示例）", "href": "#demo-apply-yunfan", "after": ""}]}, {"id": 104, "company": "华辰传媒科技", "unit": "智能融媒创新中心", "deadline": null, "rolling": true, "descr": "国企背景新媒体技术平台，招满即止，有稳定的 AI 编审与多模态素材库项目。", "intro": "致力于广电与新媒体行业的智能化采编播工具研发。", "tags": ["招满即止", "融媒 AI", "工作生活平衡"], "jobs": [{"title": "智能采编产品经理", "meta": "北京 · 硕士及以上 · 2027届", "desc": "对接一线采编团队需求，落地智能转写、快速拆条与合规审校工作台。", "salary": "参考：16-22k·14薪"}], "links": [{"before": "招聘公告：", "text": "华辰 2027 应届生专场（示例）", "href": "#demo-apply-huachen", "after": ""}]}, {"id": 105, "company": "灵境视觉实验室", "unit": "多模态生成产品组", "deadline": "2026-12-20", "rolling": false, "descr": "专注图生视频与可控图像编辑的 AI 初创团队，节奏快，面试直接看个人作品集或可交互 Demo。", "intro": "由多模态视觉算法团队创立，面向海外独立设计师与电商卖家提供生成式设计工具。", "tags": ["12-20 截止", "出海 AI", "重视作品集"], "jobs": [{"title": "AI 产品经理（图生视频/可控编辑）", "meta": "深圳 / 远程 · 本科及以上 · 2027届", "desc": "将底层视频生成模型能力转化为低门槛分镜与局部重绘交互，直接对用户生成采纳率负责。", "salary": "参考：25-35k·14薪"}], "links": [{"before": "投递链接：", "text": "灵境视觉校招表单（示例）", "href": "#demo-apply-lingjing", "after": ""}]}, {"id": 106, "company": "蓝鲸云智", "unit": "企业服务与智能客服线", "deadline": "2026-12-25", "rolling": false, "descr": "ToB 智能客服与工单自动化产品，适合做保底冲刺，笔试含行测与产品案例分析。", "intro": "国内头部企业级 SaaS 与智能客服解决方案提供商。", "tags": ["12-25 截止", "ToB SaaS"], "jobs": [{"title": "B 端 AI 产品经理", "meta": "杭州 / 北京 · 本科及以上 · 2027届", "desc": "负责企业知识库冷启动、对话质检与人工坐席辅助 Copilot 的交互优化。", "salary": "参考：18-24k·15薪"}, {"title": "数据产品经理（BI 看板）", "meta": "杭州 · 本科及以上 · 2027届", "desc": "负责客户服务指标体系建设与自然语言取数（Text2SQL）体验迭代。", "salary": "参考：18-23k·15薪"}], "links": [{"before": "校招入口：", "text": "蓝鲸云智校招官网（示例）", "href": "#demo-apply-lanjing", "after": ""}]}, {"id": 107, "company": "飞鸟出海科技", "unit": "海外工具矩阵部", "deadline": null, "rolling": true, "descr": "欧美日韩市场效率与影像 App 矩阵，重用户洞察与留存变现，招满即止。", "intro": "深耕全球移动应用出海，旗下多款摄影与音频工具位居海外商店榜单前列。", "tags": ["招满即止", "海外 C 端"], "jobs": [{"title": "海外工具产品经理", "meta": "广州 / 深圳 · 本科及以上 · 2027届", "desc": "负责海外短视频字幕与音频降噪工具的功能迭代、本地化定价及订阅页优化。", "salary": "参考：20-27k·14薪"}], "links": [{"before": "官网投递：", "text": "飞鸟出海 2027 校招（示例）", "href": "#demo-apply-feiniao", "after": ""}]}], "records": [{"id": 201, "company": "沐光影像科技", "job": "AI 产品经理（2027校招）", "location": "杭州", "appliedOn": "2026-11-18", "status": "面试", "jd": "负责移动端 AI 剪辑与模板玩法产品规划，关注从用户痛点出发的快速原型验证。", "url": "", "salary": "22-30k", "note": "一面已通过，二面定于 12-08 下午，需准备作品集 Demo 演示"}, {"id": 202, "company": "星图互动", "job": "内容策略产品经理", "location": "北京", "appliedOn": "2026-11-15", "status": "面试", "jd": "负责推荐冷启动与创作者扶持策略，结合大模型做内容标签体系升级。", "url": "", "salary": "24-30k", "note": "初面已完成，等待复试时间确认"}, {"id": 203, "company": "智汇云联", "job": "AI 办公产品经理", "location": "上海", "appliedOn": "2026-11-22", "status": "笔试", "jd": "负责智能会议纪要与任务待办抽取，提升跨端协作效率。", "url": "", "salary": "20-26k", "note": "线上笔试安排在 12-09 晚 19:00，提前测试摄像头"}, {"id": 204, "company": "清风数科", "job": "产品经理（大模型平台）", "location": "北京", "appliedOn": "2026-11-25", "status": "笔试", "jd": "负责 Prompt 评测工作台与工作流编排画布体验优化。", "url": "", "salary": "22-28k", "note": "产品案例分析笔试，12-11 23:59 前提交"}, {"id": 205, "company": "天枢智算", "job": "AI 产品经理（多模态方向）", "location": "深圳", "appliedOn": "2026-11-28", "status": "笔试", "jd": "负责语音与视频理解能力的产品化封装。", "url": "", "salary": "23-30k", "note": "收到性格测评 + 专业笔试链接，需在 3 天内完成"}, {"id": 206, "company": "云雀视频", "job": "创作者增长产品经理", "location": "北京", "appliedOn": "2026-12-01", "status": "投递中", "jd": "面向短视频新手作者设计低门槛成片与发布激励机制。", "url": "", "salary": "20-25k", "note": "已通过内推提交，状态：简历初筛中"}, {"id": 207, "company": "微光科技", "job": "C 端工具产品经理", "location": "杭州", "appliedOn": "2026-12-02", "status": "投递中", "jd": "负责移动端效率工具核心功能迭代与用户反馈闭环。", "url": "", "salary": "18-24k", "note": "官网已投，待发测评"}, {"id": 208, "company": "远航数媒", "job": "智能媒资产品经理", "location": "上海", "appliedOn": "2026-12-03", "status": "投递中", "jd": "负责视频素材语义检索与自动打标后台。", "url": "", "salary": "18-23k", "note": "已完成 AI 面试，等待业务复筛"}, {"id": 209, "company": "奇点互动", "job": "AIGC 玩法产品经理", "location": "深圳", "appliedOn": "2026-12-04", "status": "投递中", "jd": "探索互动视频与 AI 角色对话场景。", "url": "", "salary": "22-28k", "note": "已投递，附带个人 Demo 链接"}, {"id": 210, "company": "方舟智能", "job": "对话机器人产品经理", "location": "北京", "appliedOn": "2026-11-10", "status": "未通过", "jd": "面向金融行业的智能问答助手。", "url": "", "salary": "20-26k", "note": "一面复盘：对金融合规与风控场景了解不够深入，后续主攻内容/工具方向"}, {"id": 211, "company": "瀚海电商科技", "job": "供应链数据产品经理", "location": "杭州", "appliedOn": "2026-11-08", "status": "未通过", "jd": "负责仓储预测与补货策略后台。", "url": "", "salary": "19-24k", "note": "笔试未入围，与个人内容工具背景匹配度偏低"}], "pauses": [{"cardId": 106, "jobTitle": "数据产品经理（BI 看板）"}], "verify": [{"id": 301, "who": "新锐智影 · 2027 补录批", "why": "官网暂未注明截止日期与是否接受跨专业硕士，待联系内推同学核实"}, {"id": 302, "who": "晨曦实验室 · AI 产品实习转正", "why": "需确认是否要求提前到岗满 3 个月（与明年 4 月论文答辩档期可能冲突）"}], "excluded": [{"id": 401, "who": "宏图工业软件 · 实施顾问", "why": "偏驻场实施与售前交付，与 AI 产品经理核心求职方向不符"}, {"id": 402, "who": "星耀游戏 · 数值策划", "why": "要求重度数值建模与 SLG 深度游戏时长，主动放弃以聚焦核心赛道"}], "leads": [{"id": 501, "company": "光年互动科技", "job": "AI 创作产品经理", "location": "上海", "deadlineText": "预计 12 月中旬开放补录", "req": "2027届本硕，有 AI 工具实操或作品集", "note": "去年秋招补录开放约两周，重点盯官网动态", "src": "校招公众号汇总", "groupKey": "A", "ltype": "其他"}, {"id": 502, "company": "中科视听研究院", "job": "智能融媒产品岗", "location": "北京", "deadlineText": "按各实验室分批发布", "req": "硕士及以上，新媒体/人机交互背景优先", "note": "关注年底第二批校园招聘公告", "src": "高校就业网", "groupKey": "B", "ltype": "央媒"}, {"id": 503, "company": "数智广电集团", "job": "新媒体产品运营/产品经理", "location": "杭州", "deadlineText": "待官网 2027 公告", "req": "2027届应届生", "note": "往年 12 月底启动统一网申", "src": "往届经验贴", "groupKey": "C", "ltype": "广电"}], "interview": [{"id": 601, "company": "沐光影像科技", "job": "AI 产品经理（2027校招）", "metas": [{"before": "二面时间：", "text": "2026-12-08 14:30 线上视频面试", "href": "", "after": "（腾讯会议）"}, {"before": "备考重点：", "text": "演练 3 分钟个人作品 Demo + 复盘一面追问的指标拆解", "href": "", "after": ""}]}, {"id": 602, "company": "星图互动", "job": "内容策略产品经理", "metas": [{"before": "当前进度：", "text": "一面已通过，HR 通知预计本周四前发复试预约", "href": "", "after": ""}]}], "test": [{"id": 701, "company": "智汇云联", "job": "AI 办公产品经理", "metas": [{"before": "笔试时间：", "text": "2026-12-09 19:00–21:00 线上统考", "href": "", "after": "（需双机位）"}]}, {"id": 702, "company": "清风数科", "job": "产品经理（大模型平台）", "metas": [{"before": "提交截止：", "text": "2026-12-11 23:59 前上传方案 PDF", "href": "", "after": ""}]}, {"id": 703, "company": "天枢智算", "job": "AI 产品经理（多模态方向）", "metas": [{"before": "作答窗口：", "text": "2026-12-06 至 12-09 随时开考（90 分钟）", "href": "", "after": ""}]}], "rush": [{"id": 801, "title": "星河智媒科技 · 12-08 截止冲刺", "unit": "AIGC 创作工具事业部", "descr": "还剩 2 天截止，优先完成「AI 产品经理」与「增长产品经理」双志愿网申，并附上个人作品集链接。", "links": [{"before": "直达：", "text": "星河智媒校招投递页（示例）", "href": "#demo-apply-xinghe", "after": ""}], "tags": ["紧急冲刺", "2天内截止"]}], "schedule": [{"id": 901, "company": "天枢智算", "title": "在线性格测评 + 产品专业笔试", "type": "assess", "date": "2026-12-06", "dateEnd": "2026-12-09", "time": "20:00–21:30", "status": "待完成", "detail": "接到链接后 3 天内有效，建议今晚 20:00 集中完成，提前关闭消息弹窗。", "entry": null, "entryText": null, "link": null, "linkText": null, "cdVerb": "截止", "done": false, "dropped": false}, {"id": 902, "company": "远航数媒", "title": "线上 AI 结构化面试（录屏）", "type": "ai", "date": "2026-12-07", "dateEnd": null, "time": "15:00–15:30", "status": "在途 · 待参加", "detail": "共 5 道产品情景题，每题思考 30 秒、作答 2 分钟，保持光线充足。", "entry": null, "entryText": null, "link": null, "linkText": null, "cdVerb": "开始", "done": false, "dropped": false}, {"id": 903, "company": "沐光影像科技", "title": "AI 产品经理 · 业务二面", "type": "interview", "date": "2026-12-08", "dateEnd": null, "time": "14:30–15:30", "status": "在途 · 已预约", "detail": "面试官为创作工具负责人，重点准备：1）个人 AI 产品 Demo 演示；2）剪辑工具用户留存拆解。", "entry": null, "entryText": null, "link": null, "linkText": null, "cdVerb": "开始", "done": false, "dropped": false}, {"id": 904, "company": "星河智媒科技", "title": "2027 校招网申截止", "type": "deadline", "date": "2026-12-08", "dateEnd": null, "time": "23:59", "status": "待投递", "detail": "AIGC 创作工具事业部 2 个岗位，提交后记得同步更新投递看板状态。", "entry": null, "entryText": null, "link": null, "linkText": null, "cdVerb": "截止", "done": false, "dropped": false}, {"id": 905, "company": "智汇云联", "title": "AI 办公产品经理 · 线上统考笔试", "type": "exam-online", "date": "2026-12-09", "dateEnd": null, "time": "19:00–21:00", "status": "在途 · 待参加", "detail": "120 分钟：行测 20 题 + 产品设计大题 2 道，需提前 15 分钟调试双机位。", "entry": null, "entryText": null, "link": null, "linkText": null, "cdVerb": "开考", "done": false, "dropped": false}, {"id": 906, "company": "极光数科集团", "title": "大模型应用部网申截止", "type": "deadline", "date": "2026-12-10", "dateEnd": null, "time": "23:59", "status": "待投递", "detail": "需上传 PDF 简历 + 选填作品集链接。", "entry": null, "entryText": null, "link": null, "linkText": null, "cdVerb": "截止", "done": false, "dropped": false}, {"id": 907, "company": "清风数科", "title": "产品案例分析作业提交截止", "type": "exam-online", "date": "2026-12-11", "dateEnd": null, "time": "23:59", "status": "进行中", "detail": "提交 5 页以内产品方案 PDF + 可交互原型链接。", "entry": null, "entryText": null, "link": null, "linkText": null, "cdVerb": "截止", "done": false, "dropped": false}, {"id": 908, "company": "星图互动", "title": "内容策略产品 · 空中宣讲与答疑", "type": "talk", "date": "2026-12-12", "dateEnd": null, "time": "19:30–20:30", "status": "待参加", "detail": "业务线负责人介绍 2027 校招培养路径，可提前了解复试考察方向。", "entry": null, "entryText": null, "link": null, "linkText": null, "cdVerb": "开始", "done": false, "dropped": false}, {"id": 909, "company": "云帆互动娱乐", "title": "创作者工具岗网申截止", "type": "deadline", "date": "2026-12-15", "dateEnd": null, "time": "23:59", "status": "待投递", "detail": "上海研发中心，提前准备好个人内容创作作品链接。", "entry": null, "entryText": null, "link": null, "linkText": null, "cdVerb": "截止", "done": false, "dropped": false}, {"id": 910, "company": "个人复盘", "title": "整理 12 月上旬面试高频追问清单", "type": "todo", "date": null, "dateEnd": null, "time": "", "status": "待完成", "detail": "把一面被问到的「AI 产品评测指标」与「坏案例兜底」整理成一页速查表。", "entry": null, "entryText": null, "link": null, "linkText": null, "cdVerb": "处理", "done": false, "dropped": false}], "leadGroups": [{"key": "A", "note": "2027 校招已核实", "title": "线索企业 · 真实在招 / 有明确截止"}, {"key": "B", "note": "按各单位公告", "title": "线索企业 · 分单位招聘，无统一截止"}, {"key": "C", "note": "公告待出现后再核实", "title": "线索企业 · 官网无 2027 校招公告"}, {"key": "D", "note": "批次已截止", "title": "线索企业 · 已过期"}], "leadLinks": {}, "leadExtraTags": {}, "pipelineDef": [{"color": "#2456c4", "colorDark": "#5b8def", "label": "投递中", "n": 4}, {"color": "#d97706", "colorDark": "#e8a33d", "label": "笔试", "n": 3}, {"color": "#0e7a5f", "colorDark": "#4cc79a", "label": "面试", "n": 2}, {"color": "#9aa1ad", "colorDark": "#7c8798", "label": "未通过", "n": 2}, {"color": "#b3352b", "colorDark": "#e0685f", "label": "待投线索", "n": 3}]}</script>
+<script id="app-script">
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>{const s=String(u||'').trim();if(!s)return'';if(/^(https?:\/\/|mailto:)/i.test(s))return s;if(/^[\w-]+(\.[\w-]+)+(\/|$|\?|#)/.test(s))return 'https://'+s;return s};
+const IC={
+pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+brief:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',
+ext:'<path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>',
+link:'<path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 1 1 0 10h-2M8 12h8"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',
+xcirc:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
+alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+pause:'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+play:'<path d="m6 4 14 8-14 8V4z"/>',
+pencil:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+trash:'<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+chev:'<path d="m6 9 6 6 6-6"/>',
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+clip:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>',
+mega:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+ban:'<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
+send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/>',
+flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.2-.2-4.2 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.5-2.4 1-3 .5 1 1 2 2.5 3.5z"/>',
+list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+cap:'<path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.3 11.3 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+half:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" stroke="none"/>',
+dot:'<circle cx="12" cy="12" r="4"/>',
+share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>'};
+function ic(n,cls){return `<svg class="ic ${cls||''}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||IC.dot}</svg>`}
+function themeIc(){const m=document.documentElement.dataset.theme||'dark';return m==='dark'?'moon':m==='light'?'sun':'half'}
+function cleanCjkSpaces(s){
+  let t=String(s||'').replace(/\r\n/g,'\n').trim();
+  /* 清理 PDF 粘贴导致的汉字/全角标点间多余空格（仅展示层，不改原数据） */
+  t=t.replace(/([\u4e00-\u9fa5，。；：、（）「」【】])[ \t]+([\u4e00-\u9fa5，。；：、（）「」【】])/g,'$1$2');
+  t=t.replace(/([\u4e00-\u9fa5，。；：、（）「」【】])[ \t]+([\u4e00-\u9fa5，。；：、（）「」【】])/g,'$1$2');
+  return t;
+}
+function formatRichText(txt,opts){
+  const raw=cleanCjkSpaces(txt);if(!raw)return '';
+  const structured=!(opts&&opts.structured===false);
+  const splitSent=s=>{
+    const out=[];let buf='',d=0;
+    for(let i=0;i<s.length;i++){
+      const c=s[i];
+      if('（(「【['.includes(c))d++;else if('）)」】]'.includes(c))d=Math.max(0,d-1);
+      buf+=c;
+      if(d===0&&c==='。'){const v=buf.trim();if(v)out.push(v);buf='';}
+    }
+    if(buf.trim())out.push(buf.trim());
+    return out;
+  };
+  const renderBlock=(body,hd)=>{
+    const s=body.trim();if(!s)return '';
+    /* 1. 专业目录（仅结构化 JD/要求启用，避免误切叙述性文本） */
+    if(structured&&((hd&&/专业/.test(hd))||((s.match(/（\d{2,6}）/g)||[]).length>=2&&!/[1-9][.、]/.test(s)))){
+      const parts=s.replace(/等专业$/,'').split(/(?<=）)\s*[、；;\s]+|\s*[；;]+\s*/).map(x=>x.trim()).filter(Boolean);
+      if(parts.length>=2){
+        return `<div class="rt-tags">${parts.map(p=>`<span class="rt-tag">${esc(p)}</span>`).join('')}</div>`;
+      }
+    }
+    /* 2. 编号条目：1. / 2. / 3. 或 1、/ 2、 或 （1）（2），避开小数 6.5 与日期 */
+    const numbered=[];
+    const reNum=/(?:^|[；;。\n\s])(?:(\d{1,2})[.、]|（(\d{1,2})）)\s*/g;
+    let m,starts=[];
+    while((m=reNum.exec(s))!==null){
+      const n=parseInt(m[1]||m[2],10);
+      if(n>=1&&n<=20){
+        /* 确认不是小数（如 6.5） */
+        const afterChar=s[reNum.lastIndex]||'';
+        if(m[1]&&/\d/.test(afterChar))continue;
+        starts.push({idx:m.index,end:reNum.lastIndex,n});
+      }
+    }
+    if(starts.length>=2){
+      const lead=s.slice(0,starts[0].idx).trim();
+      for(let i=0;i<starts.length;i++){
+        const end=i+1<starts.length?starts[i+1].idx:s.length;
+        const item=s.slice(starts[i].end,end).replace(/^[；;。\s]+|[；;\s]+$/g,'').trim();
+        if(item)numbered.push({n:starts[i].n,text:item});
+      }
+      if(numbered.length>=2){
+        return `${lead?`<p class="rt-p">${esc(lead)}</p>`:''}<ol class="rt-ol">${numbered.map(x=>`<li><span class="rt-num">${x.n}.</span><span>${esc(x.text)}</span></li>`).join('')}</ol>`;
+      }
+    }
+    /* 3. 按换行、句号（括号外）或分号拆成清晰条目，并高亮「字段：」前缀 */
+    const fmtLine=l=>{
+      const lm=l.match(/^([\u4e00-\u9fa5A-Za-z0-9/·（）()]{2,10})[：:]\s*(.+)$/);
+      const lblOk=lm&&!/^https?$/i.test(lm[1])&&(lm[1].length<=8||/[（(]/.test(lm[1]));
+      if(lblOk)return `<span class="rt-lbl">${esc(lm[1])}</span>${esc(lm[2])}`;
+      return esc(l);
+    };
+    const lines=[];
+    for(const ln of s.split(/\n+/).map(x=>x.trim()).filter(Boolean)){
+      const sents=ln.length>45?splitSent(ln):[ln];
+      if(sents.length>1){
+        lines.push(...sents);
+      }else if(ln.includes('；')){
+        for(const p of ln.split(/；+/).map(x=>x.trim()).filter(Boolean))lines.push(p);
+      }else{
+        lines.push(ln);
+      }
+    }
+    if(lines.length<=1)return `<p class="rt-p">${fmtLine(lines[0]||s)}</p>`;
+    return `<ul class="rt-ul">${lines.map(l=>`<li>${fmtLine(l)}</li>`).join('')}</ul>`;
+  };
+  /* 叙述性文本（排除原因/备注/进展）不提取【】小节标签，仅分段与列表 */
+  if(!structured)return `<div class="rt-body">${renderBlock(raw,'')}</div>`;
+  /* 按【小节标题】拆分段落 */
+  const secRe=/【([^【】]{1,16})】/g;
+  const secs=[];let lastIdx=0,lastHd='',mm;
+  while((mm=secRe.exec(raw))!==null){
+    const before=raw.slice(lastIdx,mm.index).trim();
+    if(before||lastHd)secs.push({hd:lastHd,body:before});
+    lastHd=mm[1].trim();
+    lastIdx=secRe.lastIndex;
+  }
+  const tail=raw.slice(lastIdx).trim();
+  if(tail||lastHd)secs.push({hd:lastHd,body:tail});
+  if(secs.length<=1&&!secs[0]?.hd){
+    return `<div class="rt-body">${renderBlock(raw,'')}</div>`;
+  }
+  return `<div class="rt-body">${secs.filter(x=>x.body||x.hd).map(x=>`<div class="rt-sec">${x.hd?`<span class="rt-sec-hd">${esc(x.hd)}</span>`:''}${renderBlock(x.body,x.hd)}</div>`).join('')}</div>`;
+}
+function clampHtml(txt,cls){
+  const t=cleanCjkSpaces(txt);if(!t)return '';
+  const hasStruct=/【[^【】]{1,16}】|\n|；|(?:^|[\s；。])1[.、]/.test(t);
+  if(t.length<=90&&!hasStruct)return `<div class="${cls}">${esc(t)}</div>`;
+  if(t.length<=90)return `<div class="${cls} rt-full">${formatRichText(t)}</div>`;
+  return `<div class="clampwrap"><div class="${cls} rt-preview">${esc(t)}</div><div class="${cls} rt-full">${formatRichText(t)}</div><button class="clampbtn" onclick="toggleClamp(this)">${ic('chev')}<span>展开</span></button></div>`;
+}
+function toggleClamp(b){const w=b.closest('.clampwrap');if(!w)return;w.classList.toggle('open');b.querySelector('span').textContent=w.classList.contains('open')?'收起':'展开'}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
+function show(v){document.body.dataset.view=v;$('#view-board').style.display=v==='board'?'':'none';$('#view-sched').style.display=v==='sched'?'':'none';$('#tab-board').classList.toggle('on',v==='board');$('#tab-sched').classList.toggle('on',v==='sched');if(v==='board'){$('#tab-board').setAttribute('aria-current','page');$('#tab-sched').removeAttribute('aria-current')}else{$('#tab-sched').setAttribute('aria-current','page');$('#tab-board').removeAttribute('aria-current')}}
+
+/* 主题三态：夜间（默认） → 日间 → 自动（存 localStorage qz-theme） */
+const THEMES=['dark','light','auto'];
+function effDark(){const m=document.documentElement.dataset.theme||'dark';return m==='dark'||(m==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches)}
+function themeLabel(){const m=document.documentElement.dataset.theme||'dark';if(m==='auto')return '自动 · '+(effDark()?'夜间':'日间');return m==='dark'?'夜间模式':'日间模式'}
+function paintThemeBtn(){document.querySelectorAll('.themebtn').forEach(b=>b.innerHTML=ic(themeIc())+esc(themeLabel()))}
+function syncColorScheme(t){const m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=t==='auto'?'light dark':t}
+function cycleTheme(){const cur=document.documentElement.dataset.theme||'dark';const nx=THEMES[(THEMES.indexOf(cur)+1)%3];document.documentElement.dataset.theme=nx;syncColorScheme(nx);try{if(nx==='dark')localStorage.removeItem('qz-theme');else localStorage.setItem('qz-theme',nx)}catch(e){}paintThemeBtn();toast('已切换为'+themeLabel())}
+window.addEventListener('storage',e=>{if(e.key==='qz-theme'){const t=e.newValue||'dark';document.documentElement.dataset.theme=t;syncColorScheme(t);paintThemeBtn()}});
+if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintThemeBtn);
+
+/* ================= 数据层（CORE） =================
+   数据保存在 localStorage；文件内嵌 #qz-seed 为交付数据。
+   打开时比较 savedAt，取较新的一份（AI 改文件维护靠这条规则）。 */
+const LSKEY='qz-demo-board-v1';
+const STATUSES=['投递中','笔试','面试','未通过'];
+function seedData(){return JSON.parse(document.getElementById('qz-seed').textContent)}
+function norm(d){d=d||{};d.cards=d.cards||[];d.records=d.records||[];d.pauses=d.pauses||[];d.verify=d.verify||[];d.excluded=d.excluded||[];d.schedule=d.schedule||[];d.leads=d.leads||[];d.interview=d.interview||[];d.test=d.test||[];d.rush=d.rush||[];d.leadGroups=d.leadGroups||[];d.leadLinks=d.leadLinks||{};d.leadExtraTags=d.leadExtraTags||{};d.pipelineDef=d.pipelineDef||[];return d}
+function savedAtCmp(a,b){const ta=Date.parse(a||''),tb=Date.parse(b||'');if(!isNaN(ta)&&!isNaN(tb))return ta<tb?-1:ta>tb?1:0;const x=String(a||''),y=String(b||'');return x<y?-1:x>y?1:0}
+function loadDB(){
+  const seed=seedData();
+  let local=null;
+  try{local=JSON.parse(localStorage.getItem(LSKEY)||'null')}catch(e){}
+  if(local&&local.cards&&(!seed.savedAt||!local.savedAt||savedAtCmp(local.savedAt,seed.savedAt)>=0))return norm(local);
+  return norm(seed);
+}
+let DB=loadDB();
+let __undoStack=[],__redoStack=[],__restoring=false,__curJSON=JSON.stringify(DB);
+function __strip(s){try{const o=JSON.parse(s);o.savedAt='';return JSON.stringify(o)}catch(e){return s}}
+function __paintUndo(){const u=document.getElementById('undobtn'),r=document.getElementById('redobtn');if(u){u.disabled=!__undoStack.length;u.style.opacity=__undoStack.length?'1':'.45'}if(r){r.disabled=!__redoStack.length;r.style.opacity=__redoStack.length?'1':'.45'}}
+function __restore(snap){__restoring=true;DB=norm(JSON.parse(snap));try{closeForm()}catch(e){}try{closeSForm()}catch(e){}save();__restoring=false;renderAll();__paintUndo()}
+function undoLast(){if(!__undoStack.length)return;const cur=__curJSON;const snap=__undoStack.pop();if(cur)__redoStack.push(cur);__restore(snap);toast('已撤回上一步操作')}
+function redoLast(){if(!__redoStack.length)return;const cur=__curJSON;const snap=__redoStack.pop();if(cur)__undoStack.push(cur);__restore(snap);toast('已恢复刚才撤回的操作')}
+function resetDemoData(){try{localStorage.removeItem(LSKEY)}catch(e){}__undoStack=[];__redoStack=[];DB=norm(seedData());__curJSON=JSON.stringify(DB);renderAll();__paintUndo();toast('已恢复初始演示数据');}
+function refreshPage(){
+  const btn=document.getElementById('refreshbtn');
+  if(btn)btn.classList.add('spinning');
+  document.body.classList.add('reloading');
+  try{sessionStorage.setItem('qz-reloaded','1')}catch(e){}
+  setTimeout(()=>location.reload(),170);
+}
+try{if(sessionStorage.getItem('qz-reloaded')==='1'){sessionStorage.removeItem('qz-reloaded');document.body.classList.add('just-reloaded');setTimeout(()=>{if(typeof toast==='function')toast('已刷新到最新内容')},120);setTimeout(()=>document.body.classList.remove('just-reloaded'),420)}}catch(e){}
+document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&!e.altKey&&(e.key==='r'||e.key==='R')){e.preventDefault();refreshPage();return}const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&(e.key==='z'||e.key==='Z')){e.preventDefault();undoLast()}else if((e.metaKey||e.ctrlKey)&&(e.key==='y'||(e.shiftKey&&(e.key==='Z'||e.key==='z')))){e.preventDefault();redoLast()}});
+function save(){DB.savedAt=new Date().toISOString();const s=JSON.stringify(DB);if(!__restoring&&__curJSON&&__strip(s)!==__strip(__curJSON)){__undoStack.push(__curJSON);if(__undoStack.length>30)__undoStack.shift();__redoStack.length=0}try{localStorage.setItem(LSKEY,s);__curJSON=s}catch(e){toast('本地保存失败，请及时导出数据备份')}__paintUndo()}
+function nextId(arr){return arr.reduce((m,x)=>Math.max(m,x.id||0),0)+1}
+function todayStr(){const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+function isPaused(cardId,title){return DB.pauses.some(p=>p.cardId===cardId&&p.jobTitle===title)}
+function openCounts(){let oc=0,oj=0;for(const c of DB.cards){let n=0;for(const j of c.jobs)if(!isPaused(c.id,j.title))n++;if(n){oc++;oj+=n}}return{openCards:oc,openJobs:oj}}
+function sortedRecords(){const rs=[...DB.records];rs.sort((a,b)=>((b.appliedOn||'')<(a.appliedOn||'')?-1:(b.appliedOn||'')>(a.appliedOn||'')?1:b.id-a.id));const d=rs.filter(r=>r.appliedOn),u=rs.filter(r=>!r.appliedOn);return d.concat(u)}
+/* 薪资原文 → 一列扫得动的数字核心（2026-11-26）
+   原文普遍带来源注释：「参考：8千-1.5万（51job 同名校招岗，上海）」，
+   直接塞进收起行会把整行挤爆。规则：去「参考：」→ 砍掉第一个括号起的出处
+   （全角半角混用、常有未闭合，从第一个左括号一律砍到底）→ 多档位只留第一档
+   → 仍超过 14 字就抽数字区间。只用于收起态那一列，全文放 title，展开里仍是原文。 */
+function normSalDisp(t){
+  let s=String(t||'').replace(/\s+/g,'').replace(/^(?:税前)?(?:起薪|月薪|目标年薪|年薪|薪酬|综合薪|综合)[：:]?/,'').replace(/[¥￥]/g,'').replace(/每月$/,'/月').replace(/·年薪$/,'/年').replace(/[—–~～至到]/g,'-');
+  const fmtN=n=>{const v=Math.round(n*10)/10;return Number.isInteger(v)?String(v):String(v)};
+  const mYuan=s.match(/^(\d{4,6})-(\d{4,6})元?(?:\/月)?(?:[·*×xX](\d{1,2})薪)?$/);
+  if(mYuan)return `${fmtN(+mYuan[1]/1000)}–${fmtN(+mYuan[2]/1000)}k/月${mYuan[3]?'·'+mYuan[3]+'薪':''}`;
+  const mYuanOne=s.match(/^(\d{4,6})元?(?:\/月)(?:[·*×xX](\d{1,2})薪)?$/);
+  if(mYuanOne)return `${fmtN(+mYuanOne[1]/1000)}k/月${mYuanOne[2]?'·'+mYuanOne[2]+'薪':''}`;
+  const mYuanUp=s.match(/^(\d{4,6})元?(?:及以上|以上|起)(?:\/月)?$/);
+  if(mYuanUp)return `${fmtN(+mYuanUp[1]/1000)}k+/月`;
+  const mK=s.match(/^(\d+(?:\.\d+)?)[kK千]?-(\d+(?:\.\d+)?)[kK千](?:\/月)?(?:[·*×xX](\d{1,2})薪)?$/);
+  if(mK)return `${mK[1]}–${mK[2]}k/月${mK[3]?'·'+mK[3]+'薪':''}`;
+  const mKOne=s.match(/^(\d+(?:\.\d+)?)[kK千](?:\/月)?(?:[·*×xX](\d{1,2})薪)?$/);
+  if(mKOne)return `${mKOne[1]}k/月${mKOne[2]?'·'+mKOne[2]+'薪':''}`;
+  const mW=s.match(/^(\d+(?:\.\d+)?)[wW万]?-(\d+(?:\.\d+)?)[wW万]元?(\/[月年])?(?:[·*×xX](\d{1,2})薪)?$/);
+  if(mW){
+    const a=+mW[1],b=+mW[2],per=mW[3]||'';
+    if(per==='/月'||(!per&&b<=6))return `${fmtN(a*10)}–${fmtN(b*10)}k/月${mW[4]?'·'+mW[4]+'薪':''}`;
+    return `${fmtN(a*10/12)}–${fmtN(b*10/12)}k/月·折合`;
+  }
+  const mKW=s.match(/^(\d+(?:\.\d+)?)[kK千]-(\d+(?:\.\d+)?)[wW万](?:\/月)?(?:[·*×xX](\d{1,2})薪)?$/);
+  if(mKW)return `${mKW[1]}–${fmtN(+mKW[2]*10)}k/月${mKW[3]?'·'+mKW[3]+'薪':''}`;
+  const mUp=s.match(/^(\d+(?:\.\d+)?)[kK千](?:及以上|以上|起)(?:\/月)?$/);
+  if(mUp)return `${mUp[1]}k+/月`;
+  const mYr=s.match(/^(\d+(?:\.\d+)?)万元?\/年$/);
+  if(mYr)return `${fmtN(+mYr[1]*10/12)}k/月·折合`;
+  return t;
+}
+function salTxt(s){
+  let t=String(s||'').replace(/\s+/g,' ').replace(/(\d),(?=\d{3})/g,'').trim();
+  if(!t)return'';
+  t=t.replace(/^参考[：:]\s*/,'');
+  const br=t.search(/[（(]/);if(br>0)t=t.slice(0,br);
+  const segs=t.split(/[；;]/).map(x=>x.trim()).filter(Boolean);
+  const msSeg=segs.find(x=>/硕士|研究生/.test(x));
+  t=(msSeg||segs[0]||'').replace(/^(?:硕士研究生|硕士|本科生|本科|博士研究生|博士)[：:]\s*/,'').replace(/[，,。、]\s*$/,'').trim();
+  const cap=x=>x.length>14?x.slice(0,14)+'…':x;
+  if(t.length<=14)return cap(normSalDisp(t));
+  const m=t.match(/\d[\d.]*\s*(?:k|K|千|万|w|W)?\s*[-~～—–至到]\s*\d[\d.]*\s*(?:k|K|千|万|w|W|元)?(?:\s*\/\s*(?:月|年))?(?:\s*[·*×xX]\s*\d{1,2}\s*薪)?/);
+  if(m)return cap(normSalDisp(m[0].replace(/\s+/g,'')));
+  for(const seg of t.split(/[，,、；;]/)){
+    const s=seg.trim();
+    if(!/\d/.test(s)||!/(万|千|[kK]|元|薪)/.test(s))continue;
+    const bare=s.includes('：')?s.slice(s.lastIndexOf('：')+1).trim():s;
+    if(bare.length<=14)return cap(normSalDisp(bare));
+  }
+  const d=t.search(/\d/);if(d>0&&d<=10)t=t.slice(d);
+  return cap(normSalDisp(t));
+}
+/* 一组岗位的薪资 → 收起行那一格里的一句话（2026-11-26）
+   按精简后的口径去重（原文只差来源注释的算同一档），最多并列两条，
+   再多只写「首条 等 N 档」，全文挂 title。一个都没填就留空，不写占位词。 */
+function salLine(list){
+  const uniq=[],raw=[];
+  for(const x of list){
+    const t=salTxt(x);
+    if(!t)continue;
+    if(!raw.includes(String(x).trim()))raw.push(String(x).trim());
+    if(!uniq.includes(t))uniq.push(t);
+  }
+  if(!uniq.length)return{txt:'',tip:'这些岗位都还没填薪资'};
+  /* 一格的宽度约 20 个西文字符，两档并列塞不下就退回「首条 等 N 档」，
+     免得出现「9-13k·13薪 / 12-20k…」这种被切掉一半的并列 */
+  const est=str=>[...str].reduce((n,ch)=>n+(ch.charCodeAt(0)>255?12.2:6.9),0);
+  let head=uniq[0];
+  if(est(head)>130){
+    const r=head.match(/\d[\d.]*\s*(?:k|K|千|万|w|W)?\s*[-~—–至到]\s*\d[\d.]*\s*(?:k|K|千|万|w|W|元)?(?:\s*\/\s*(?:月|年))?(?:\s*[·*×xX]\s*\d{1,2}\s*薪)?/);
+    if(r)head=r[0].replace(/\s+/g,'');
+  }
+  const two=uniq.slice(0,2).join(' / ');
+  const txt=uniq.length===2&&est(two)<=146?two:(uniq.length===1?head:head+' 等'+uniq.length+'档');
+  /* 「面议」这类没有数字的口径不上主色，跟缺失一样按次要信息处理 */
+  return{txt,neutral:!/\d/.test(txt),tip:(raw.length>1?'共 '+uniq.length+' 档薪资：\n'+raw.slice(0,6).join('\n'):'薪资：'+raw[0])+salTipNote(txt)};
+}
+/* 展开区的薪资标签（2026-11-26 二次）：数值走主色，括号里的出处降成灰字。
+   原来整串「参考：12-24k·14薪（猎聘·同类）」都同色，比岗位名还长、还抢眼；
+   拆开后一眼是金额，出处留给想核对的人，全文仍在 title 里。 */
+function salTipNote(v){
+  const notes=[];
+  if(/折合/.test(v))notes.push('折合：按年薪 ÷ 12 换算为月薪口径');
+  if(/·\d+薪/.test(v))notes.push('含年终薪数，按原文口径展示');
+  return notes.length?'\n'+notes.join('；'):'';
+}
+function salChip(s){
+  const raw=String(s||'').trim();if(!raw)return'';
+  const v=salTxt(raw)||raw;
+  return `<span class="sal" title="${esc(raw+salTipNote(v))}">${ic('cash')}${esc(v)}</span>`;
+}
+
+function markJob(cardId,idx,action){
+  const c=DB.cards.find(x=>x.id===cardId);if(!c)return;
+  const j=c.jobs[idx];if(!j)return;
+  const today=todayStr();
+  if(action==='paused'){
+    if(!isPaused(cardId,j.title))DB.pauses.push({cardId,jobTitle:j.title});
+    save();renderAll();toast('已暂缓');return;
+  }
+  c.jobs=c.jobs.filter((_,i)=>i!==idx);
+  DB.pauses=DB.pauses.filter(p=>!(p.cardId===cardId&&p.jobTitle===j.title));
+  if(action==='applied'){
+    const loc=(j.meta&&j.meta.includes('·'))?j.meta.split('·')[0].trim():'';
+    const url=(j.link&&j.link.href)||((c.links||[]).find(l=>l.href)||{}).href||'';
+    DB.records.push({id:nextId(DB.records),company:c.company,job:j.title,location:loc,appliedOn:today,status:'投递中',jd:j.desc||'',url,salary:j.salary||'',note:'看板标记已投递（'+today+'）'});
+  }
+  if(c.jobs.length===0){
+    DB.cards=DB.cards.filter(x=>x.id!==cardId);
+    DB.pauses=DB.pauses.filter(p=>p.cardId!==cardId);
+    const why=(action==='applied'?`岗位「${j.title}」已投递（见已投记录）。`:`岗位「${j.title}」已放弃（看板标记）。`)+`该卡全部岗位已处置，整卡关闭（${today}）。`;
+    DB.excluded.push({id:nextId(DB.excluded),who:c.company,why});
+  }else if(action==='dropped'){
+    DB.excluded.push({id:nextId(DB.excluded),who:c.company+' · '+j.title,why:`在看板标记放弃（${today}）。`});
+  }
+  save();renderAll();toast(action==='applied'?'已投递 · 已落账生效':'已放弃 · 已落账生效');
+}
+function unpauseJob(cardId,title){DB.pauses=DB.pauses.filter(p=>!(p.cardId===cardId&&p.jobTitle===title));save();renderAll();toast('已取消暂缓')}
+function unpauseIdx(cardId,idx){const c=DB.cards.find(x=>x.id===cardId);if(!c||!c.jobs[idx])return;unpauseJob(cardId,c.jobs[idx].title)}
+function markCard(cardId,action){
+  const c=DB.cards.find(x=>x.id===cardId);if(!c)return;
+  const today=todayStr();
+  if(action==='paused'){
+    const allPaused=c.jobs.length>0&&c.jobs.every(j=>isPaused(cardId,j.title));
+    if(allPaused){
+      DB.pauses=DB.pauses.filter(p=>p.cardId!==cardId);
+      save();renderAll();toast('已取消整卡暂缓');return;
+    }
+    c.jobs.forEach(j=>{if(!isPaused(cardId,j.title))DB.pauses.push({cardId,jobTitle:j.title})});
+    save();renderAll();toast('整卡已暂缓');return;
+  }
+  if(action==='applied'){
+    const active=c.jobs.filter(j=>!isPaused(cardId,j.title));
+    const targets=active.length?active:c.jobs;
+    const execApplied=()=>{
+      targets.forEach(j=>{
+        const loc=(j.meta&&j.meta.includes('·'))?j.meta.split('·')[0].trim():'';
+        const url=(j.link&&j.link.href)||((c.links||[]).find(l=>l.href)||{}).href||'';
+        DB.records.push({id:nextId(DB.records),company:c.company,job:j.title,location:loc,appliedOn:today,status:'投递中',jd:j.desc||'',url,salary:j.salary||'',note:'看板整卡标记已投递（'+today+'）'});
+      });
+      DB.cards=DB.cards.filter(x=>x.id!==cardId);
+      DB.pauses=DB.pauses.filter(p=>p.cardId!==cardId);
+      DB.excluded.push({id:nextId(DB.excluded),who:c.company,why:`整卡 ${targets.length} 个岗位已标记已投递（见已投记录），整卡关闭（${today}）。`});
+      save();renderAll();toast(`整卡已投（${targets.length} 岗）· 已落账生效`);
+    };
+    if(targets.length>1){openConfirm(`确定将「${c.company}」的 ${targets.length} 个岗位全部标记为已投？`,execApplied,'确认已投','btn-done');return;}
+    execApplied();return;
+  }
+  if(action==='dropped'){
+    const execDropped=()=>{
+      DB.cards=DB.cards.filter(x=>x.id!==cardId);
+      DB.pauses=DB.pauses.filter(p=>p.cardId!==cardId);
+      DB.excluded.push({id:nextId(DB.excluded),who:c.company,why:`整卡放弃（含 ${c.jobs.length} 个岗位，看板整卡标记，${today}）。`});
+      save();renderAll();toast('整卡已放弃 · 已落账生效');
+    };
+    if(c.jobs.length>1){openConfirm(`确定放弃「${c.company}」全部 ${c.jobs.length} 个岗位？整卡将移入已排除清单。`,execDropped,'确认放弃','btn-drop');return;}
+    execDropped();
+  }
+}
+function deleteCard(cardId){openConfirm('确定删除这张卡？卡内岗位将一并删除（不进已排除清单）。',()=>{DB.cards=DB.cards.filter(x=>x.id!==cardId);DB.pauses=DB.pauses.filter(p=>p.cardId!==cardId);save();renderAll();toast('已删除')},'确认删除','btn-drop')}
+function setRecStatus(id,st){const r=DB.records.find(x=>x.id===id);if(!r)return;r.status=st;save();renderAll();toast('状态已改为 '+st)}
+function delRecord(id){openConfirm('确定删除这条已投记录？',()=>{DB.records=DB.records.filter(x=>x.id!==id);save();renderAll();toast('已删除')},'确认删除','btn-drop')}
+function addVerify(who,why){DB.verify.push({id:nextId(DB.verify),who,why});save();renderAll();toast('已加入备选')}
+function delVerify(id){openConfirm('确定删除这条备选项？',()=>{DB.verify=DB.verify.filter(x=>x.id!==id);save();renderAll()},'删除','btn-drop')}
+function delExcluded(id){openConfirm('确定删除这条已排除项？',()=>{DB.excluded=DB.excluded.filter(x=>x.id!==id);save();renderAll()},'删除','btn-drop')}
+function schedDone(id){const it=DB.schedule.find(x=>x.id===id);if(!it)return;it.done=true;save();renderAll();toast('已完成 · 已落账生效')}
+function schedDrop(id){DB.schedule=DB.schedule.filter(x=>x.id!==id);save();renderAll();toast('已放弃 · 已落账生效')}
+/* ================= /CORE ================= */
+
+function metaLine(m){if(!m)return'';const t=m.href?`<a href="${esc(safeUrl(m.href))}" target="_blank" rel="noopener">${esc(m.text||m.href)}</a>`:esc(m.text||'');return `<div class="small iline">${ic('info')}${esc(m.before||'')}${t}${esc(m.after||'')}</div>`}
+function copyEntry(btn){
+  const val=btn.dataset.copy||'',msg=btn.dataset.msg||'已复制';
+  if(!val)return;
+  const ok=()=>toast(msg);
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(val).then(ok,()=>{const ta=document.createElement('textarea');ta.value=val;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()});
+  else{const ta=document.createElement('textarea');ta.value=val;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}
+}
+function linkHost(href){
+  if(!href)return '';
+  if(/^mailto:/i.test(href))return href.replace(/^mailto:/i,'').split('?')[0];
+  try{return new URL(safeUrl(href)).hostname.replace(/^www\./,'')}catch(e){return ''}
+}
+function entryBarHtml(l,isSub){
+  let key=(l.before||'').replace(/[：:]\s*$/,'').trim();
+  if(!isSub&&/^(投递入口|网申入口|官方网申|邮箱投递|投递邮箱|报名入口)$/.test(key))key='';
+  const note=(l.after||'').replace(/^[（(]|[）)]$/g,'').trim();
+  const rawHref=(l.href||'').trim(),href=rawHref?safeUrl(rawHref):'';
+  const isMail=/^mailto:/i.test(href);
+  const host=linkHost(href);
+  const title=(l.text||'').trim()||host||key||'投递入口';
+  const icSvg=isMail
+    ?'<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>'
+    :(!href?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>'
+    :'<svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>');
+  const cpSvg='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  let cta='',aux='';
+  if(isMail){
+    const addr=host||title;
+    cta=`<button type="button" class="eb-cta" data-copy="${esc(addr)}" data-msg="已复制邮箱：${esc(addr)}" onclick="copyEntry(this)">复制邮箱</button>`;
+    aux=`<a class="eb-icon" href="${esc(href)}" title="打开邮件客户端发信" aria-label="打开邮件客户端">${icSvg}</a>`;
+  }else if(href){
+    cta=`<a class="eb-cta" href="${esc(href)}" target="_blank" rel="noopener">去投递 ↗</a>`;
+    aux=`<button type="button" class="eb-icon" title="复制投递链接" aria-label="复制投递链接" data-copy="${esc(href)}" data-msg="已复制投递链接" onclick="copyEntry(this)">${cpSvg}</button>`;
+  }
+  const cls='entry-bar'+(isSub?' is-sub':'')+(!href?' is-empty':'');
+  return `<div class="${cls}"><div class="eb-top"><div class="eb-left">${cta||`<span class="eb-ic">${icSvg}</span>`}<div class="eb-info"><div class="eb-row1">${key?`<span class="eb-tag">${esc(key)}</span>`:''}<span class="eb-title" title="${esc(title)}">${esc(title)}</span></div>${host&&host!==title?`<div class="eb-host">${esc(host)}</div>`:''}</div></div>${aux?`<div class="eb-acts">${aux}</div>`:''}</div>${note?`<div class="eb-note">${ic('info')}<span>${esc(note)}</span></div>`:''}</div>`;
+}
+function renderLinks(links){
+  if(!links||!links.length)return '';
+  const primary=links[0],subs=[],refs=[];
+  for(let i=1;i<links.length;i++){
+    const l=links[i],b=(l.before||''),h=(l.href||'');
+    if(/^mailto:/i.test(h)||/投递|网申|邮箱|报名/.test(b))subs.push(l);
+    else refs.push(l);
+  }
+  const refHtml=refs.length?`<div class="entry-refs">${refs.map(l=>{const k=(l.before||'').replace(/[：:]\s*$/,'').trim();const t=(l.text||l.href||'').trim();const n=(l.after||'').trim();return l.href?`<a href="${esc(safeUrl(l.href))}" target="_blank" rel="noopener">${ic('link')}${k?esc(k)+'：':''}${esc(t)}${n?' '+esc(n):''}</a>`:`<span>${ic('link')}${k?esc(k)+'：':''}${esc(t)}${n?' '+esc(n):''}</span>`}).join('')}</div>`:'';
+  return `<div class="entry-zone">${entryBarHtml(primary,false)}${subs.map(l=>entryBarHtml(l,true)).join('')}${refHtml}</div>`;
+}
+function linkLine(l){return entryBarHtml(l,false)}
+function renderAll(){renderBoard();renderSched();paintThemeBtn()}
+
+/* ---------------- 看板 ---------------- */
+let BTAB='apply',Q='';
+const BTABS=[['apply','待投递'],['records','全部已投'],['leads','待投线索'],['interview','面试中'],['test','笔试中'],['rush','冲刺项'],['verify','备选'],['excluded','已排除 · 待核实']];
+const TABIC={apply:'brief',leads:'cap',interview:'users',test:'pen',rush:'target',verify:'eye',records:'list',excluded:'ban'};
+function setBTab(t){BTAB=t;document.querySelectorAll('#btabs button').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});applySearch();if(Q.trim()){const el=$('#panel-'+t);if(el&&el.style.display!=='none')el.scrollIntoView({behavior:'smooth',block:'start'})}}
+function applySearch(){
+  const q=Q.trim().toLowerCase();
+  const bar=$('#gsearch-bar'),gnr=$('#global-nores');
+  let totalVis=0,hits=[];
+  BTABS.forEach(([k,label])=>{
+    const panel=$('#panel-'+k);if(!panel)return;
+    panel.querySelectorAll('.flt').forEach(el=>{
+      const on=!q||(el.dataset.q||'').includes(q);
+      el.style.display=on?'':'none';
+    });
+    /* 记录页按公司合并：有搜索词时自动展开命中的公司，清空后恢复用户自己的开合状态 */
+    panel.querySelectorAll('.rgrow').forEach(g=>{
+      const body=g.querySelector('.rbody');if(!body)return;
+      const hit=[...g.querySelectorAll('.rjob')].filter(j=>j.style.display!=='none');
+      if(q)g.style.display=hit.length?'':'none';
+      const open=q?hit.length>0:OPENROWS.has('co:'+g.dataset.co);
+      g.classList.toggle('open',open);body.hidden=!open;
+      const line=g.querySelector('.rjobline');
+      if(line){if(!line.dataset.orig)line.dataset.orig=line.innerHTML;
+        if(q&&hit.length)line.innerHTML=`<b>匹配 ${hit.length} 条</b>`;else line.innerHTML=line.dataset.orig}
+    });
+    panel.classList.toggle('filtering',!!q);
+    panel.querySelectorAll('.rlist').forEach(l=>{
+      const any=[...l.children].some(c=>c.style.display!=='none'&&!c.hidden);
+      const hide=!!(q&&!any);
+      l.style.display=hide?'none':'';
+      const prev=l.previousElementSibling;
+      if(prev&&prev.tagName==='H2')prev.style.display=hide?'none':'';
+    });
+    panel.querySelectorAll('.leadgroup').forEach(lg=>{
+      const any=[...lg.querySelectorAll('tr.flt')].some(tr=>tr.style.display!=='none');
+      lg.style.display=(q&&!any)?'none':'';
+    });
+    panel.querySelectorAll('.md-sec').forEach(sec=>{
+      const any=[...sec.querySelectorAll('.md-item.flt')].some(el=>el.style.display!=='none');
+      sec.style.display=(q&&!any)?'none':'';
+    });
+    if(k==='apply'){
+      const visItems=[...panel.querySelectorAll('.md-item.flt')].filter(el=>el.style.display!=='none');
+      if(visItems.length){
+        const curVis=visItems.find(el=>Number(el.dataset.id)===SEL_CARD);
+        if(!curVis)selectCard(Number(visItems[0].dataset.id),false);
+      }else{
+        const dp=$('#md-detail');if(dp)dp.innerHTML='<div class="dp-empty">当前搜索条件下没有匹配的待投公司</div>';
+      }
+    }
+    const vis=[...panel.querySelectorAll('.rrow.flt,.md-item.flt,tr.flt')].filter(el=>el.style.display!=='none').length;
+    const btn=document.querySelector(`#btabs button[data-t="${k}"]`);
+    if(btn){
+      if(!btn.dataset.orig)btn.dataset.orig=btn.innerHTML;
+      if(q){btn.innerHTML=`${ic(TABIC[k]||'dot')}${label} ${vis}`;btn.classList.toggle('dim',vis===0)}
+      else{btn.innerHTML=btn.dataset.orig;btn.classList.remove('dim')}
+    }
+    if(q){
+      panel.style.display=vis>0?'':'none';
+      if(vis>0){totalVis+=vis;hits.push(`${label} ${vis}`)}
+    }else{
+      panel.style.display=k===BTAB?'':'none';
+    }
+    clearHl(panel);
+    if(q&&vis>0)markHl(panel,q);
+  });
+  if(bar){
+    if(q){
+      bar.style.display='';
+      bar.innerHTML=`<span>全站搜索「${esc(Q.trim())}」：共命中 <b>${totalVis}</b> 条${hits.length?`（${esc(hits.join(' · '))}）`:''}</span><button class="mini" onclick="$('#bq').value='';Q='';applySearch()">清空搜索</button>`;
+    }else bar.style.display='none';
+  }
+  if(gnr)gnr.style.display=(q&&totalVis===0)?'':'none';
+}
+function clearHl(root){
+  root.querySelectorAll('mark.qhl').forEach(m=>{const p=m.parentNode;if(!p)return;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});
+}
+function markHl(root,q){
+  if(!q)return;
+  const skip=new Set(['SCRIPT','STYLE','INPUT','TEXTAREA','SELECT','OPTION','BUTTON','SVG','MARK']);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+    acceptNode(n){
+      if(!n.nodeValue||!n.nodeValue.toLowerCase().includes(q))return NodeFilter.FILTER_REJECT;
+      let p=n.parentElement;
+      while(p&&p!==root){if(skip.has(p.tagName)||p.hidden||p.style.display==='none')return NodeFilter.FILTER_REJECT;p=p.parentElement}
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes=[];let cur;while(cur=w.nextNode())nodes.push(cur);
+  nodes.forEach(n=>{
+    const txt=n.nodeValue,low=txt.toLowerCase(),frag=document.createDocumentFragment();
+    let pos=0,idx;
+    while((idx=low.indexOf(q,pos))!==-1){
+      if(idx>pos)frag.appendChild(document.createTextNode(txt.slice(pos,idx)));
+      const m=document.createElement('mark');m.className='qhl';m.textContent=txt.slice(idx,idx+q.length);frag.appendChild(m);
+      pos=idx+q.length;
+    }
+    if(pos<txt.length)frag.appendChild(document.createTextNode(txt.slice(pos)));
+    n.parentNode.replaceChild(frag,n);
+  });
+}
+function renderHead(){
+  const cnt=openCounts(),sc={};
+  DB.records.forEach(r=>sc[r.status]=(sc[r.status]||0)+1);
+  if($('#st-open'))$('#st-open').textContent=cnt.openCards;
+  if($('#st-openlab'))$('#st-openlab').innerHTML=ic('brief')+`待投递（家）· ${cnt.openJobs} 岗`;
+  if($('#st-rec'))$('#st-rec').textContent=DB.records.length;
+  if($('#st-exam'))$('#st-exam').textContent=(sc['笔试']||0)+(sc['面试']||0);
+  [['#st-open',cnt.openCards],['#st-rec',DB.records.length],['#st-exam',(sc['笔试']||0)+(sc['面试']||0)]]
+    .forEach(([sel,v])=>{const st=$(sel);if(!st)return;const card=st.closest('.stat');if(!card)return;
+      card.classList.toggle('has',v>0);card.classList.toggle('zero',!(v>0))});
+  const dl=$('#distline');
+  if(dl){
+    const SIC={'投递中':'send','笔试':'pen','面试':'users','未通过':'xcirc'};
+    const parts=STATUSES.filter(k=>sc[k]).map(k=>`<span class="dst stc-${k}">${ic(SIC[k]||'dot')}${k} <b>${sc[k]}</b></span>`);
+    Object.keys(sc).filter(k=>!STATUSES.includes(k)).forEach(k=>parts.push(`<span class="dst">${ic('dot')}${esc(k)} <b>${sc[k]}</b></span>`));
+    parts.push(`<span class="dst stc-暂缓">${ic('pause')}暂缓 <b>${DB.pauses.length}</b></span>`);
+    dl.innerHTML=parts.join(' · ');
+  }
+}
+/* ─── 行 + 展开（2026-11-26）────────────────────────────────────
+   收起：一行一家公司（约 52px），公司名 + 首个岗位 + 截止/岗位数 + 箭头。
+   展开：原卡片的全部内容（链接、简介、说明、岗位操作、标签、编辑删除）。
+   开合状态存 OPENROWS，重渲染（如标记已投）后保留，不会突然全部收起。 */
+const OPENROWS=new Set();
+/* 键统一转成字符串：卡行用数字 id、冲刺行用 'r3'、公司组合行用 'co:公司名'，
+   混用数字与字符串会让「展开后重渲染」判断失配，状态就丢了。 */
+function rowKeyOf(row){return String(row.dataset.id||'')}
+function setRowOpen(row,open){
+  const key=rowKeyOf(row),body=row.querySelector('.rbody'),head=row.querySelector('.rhead');
+  if(!body||!key)return;row.classList.toggle('open',open);body.hidden=!open;
+  if(head)head.setAttribute('aria-expanded',open?'true':'false');
+  if(open)OPENROWS.add(key);else OPENROWS.delete(key);
+}
+function toggleRow(head){const row=head.closest('.rrow');if(row)setRowOpen(row,!row.classList.contains('open'))}
+function rowKey(e,head){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleRow(head)}}
+function isRowOpen(row){const k=rowKeyOf(row);return k?OPENROWS.has(k):false}
+function expandAll(open,scope){document.querySelectorAll((scope||'#panel-apply')+' .rrow').forEach(r=>setRowOpen(r,open))}
+let SEL_CARD=null,DRAWER_OPEN=false;
+function mdItemHtml(c,no){
+  const dlU=(c.deadline&&daysUntil(c.deadline)>=0&&daysUntil(c.deadline)<=3)?' urg':'';
+  const q=(c.company+' '+(c.unit||'')+' '+(c.descr||'')+' '+(c.intro||'')+' '+c.jobs.map(j=>j.title+' '+(j.meta||'')+' '+(j.salary||'')).join(' ')+' '+(c.tags||[]).join(' ')).toLowerCase();
+  const pausedN=c.jobs.filter(j=>isPaused(c.id,j.title)).length;
+  const liveFirst=c.jobs.find(j=>!isPaused(c.id,j.title))||c.jobs[0]||{};
+  const restN=c.jobs.length-1;
+  const sel=c.id===SEL_CARD;
+  const pills=[
+    (c.deadline||c.rolling)?`<span class="md-pill${dlU}">${esc(dlMain(c))}</span>`:'',
+    pausedN?`<span class="md-pill pz">暂缓 ${pausedN}</span>`:''
+  ].filter(Boolean).join('');
+  const salDisp=liveFirst.salary?salTxt(liveFirst.salary):'';
+  return `<div class="md-item flt${sel?' sel':''}" role="option" tabindex="0" aria-selected="${sel?'true':'false'}" data-id="${c.id}" data-q="${esc(q)}" onclick="selectCard(${c.id},true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCard(${c.id},true)}">
+    <div class="md-item-top">
+      <div class="md-co-wrap"><span class="md-co">${esc(c.company)}</span></div>
+      <div class="md-badges">${pills}</div>
+    </div>
+    <div class="md-item-sub">
+      <span class="md-job-title">${esc(liveFirst.title||'')}${restN>0?` · +${restN} 岗`:''}</span>
+      ${salDisp?`<span class="rsal" title="${esc(liveFirst.salary)}">${esc(salDisp)}</span>`:''}
+    </div>
+  </div>`;
+}
+function detailPaneHtml(c){
+  if(!c)return '<div class="dp-empty">从左侧选择一家公司查看详情与投递入口</div>';
+  const pausedN=c.jobs.filter(j=>isPaused(c.id,j.title)).length;
+  const dlU=(c.deadline&&daysUntil(c.deadline)>=0&&daysUntil(c.deadline)<=3)?' urg':'';
+  const jobsHtml=c.jobs.map((j,idx)=>{
+    let ops='';
+    if(isPaused(c.id,j.title))ops=`<div class="ops"><span class="badge pause">${ic('pause')}暂缓中</span>
+      <button class="mini" onclick="unpauseIdx(${c.id},${idx})">${ic('play')}取消暂缓</button>
+      <button class="mini" title="分享这个岗位" onclick="openShare(${c.id},${idx})">${ic('share')}分享</button></div>`;
+    else ops=`<div class="ops">
+      <button class="mini btn-done" onclick="markJob(${c.id},${idx},'applied')">${ic('check')}已投</button>
+      <button class="mini btn-pause" onclick="markJob(${c.id},${idx},'paused')">${ic('pause')}暂缓</button>
+      <button class="mini btn-drop" onclick="markJob(${c.id},${idx},'dropped')">${ic('x')}放弃</button>
+      <button class="mini" title="分享这个岗位" onclick="openShare(${c.id},${idx})">${ic('share')}分享</button></div>`;
+    return `<div class="job"><span class="t">${esc(j.title)}</span> <span class="m">${j.meta?ic('pin')+esc(j.meta):''}</span>${j.salary?` ${salChip(j.salary)}`:''}
+      ${j.link?`<div><a class="job-entry" href="${esc(safeUrl(j.link.href))}" target="_blank" rel="noopener">${ic('ext')}岗位直达 · ${esc(j.link.text||j.link.href)} ↗</a></div>`:''}
+      ${j.desc?clampHtml(j.desc,'d'):''}${ops}</div>`}).join('');
+  const allPaused=c.jobs.length>0&&pausedN===c.jobs.length;
+  return `<div class="dp-head">
+      <div class="dp-title-wrap">
+        <div class="dp-co">${esc(c.company)}</div>
+        ${c.unit?`<div class="dp-unit">${esc(c.unit)}</div>`:''}
+        <div class="dp-meta-row">
+          ${(c.deadline||c.rolling)?`<span class="dltag${dlU}">${ic('clock')}${esc(dlMain(c))}${dlSub(c)?' '+esc(dlSub(c)):''}</span>`:''}
+          <span class="md-pill">${c.jobs.length} 个岗位</span>
+          ${pausedN?`<span class="md-pill pz">暂缓 ${pausedN}</span>`:''}
+        </div>
+      </div>
+      <div class="dp-head-ops">
+        <button class="ibtn mini" title="分享卡片" aria-label="分享卡片" onclick="openShare(${c.id})">${ic('share')}</button>
+        <button class="ibtn mini" title="编辑公司卡" aria-label="编辑公司卡" onclick="openCardForm(${c.id})">${ic('pencil')}</button>
+        <button class="ibtn mini row-del" title="删除公司卡" aria-label="删除公司卡" onclick="deleteCard(${c.id})">${ic('trash')}</button>
+        <button class="ibtn mini dp-close" title="关闭详情" aria-label="关闭详情" onclick="closeDetailDrawer()">${ic('x')}</button>
+      </div>
+    </div>
+    <div class="dp-body">
+      <div>${renderLinks(c.links)}</div>
+      <div><div class="dp-sec-title">${ic('brief')}岗位清单（${c.jobs.length}）</div>${jobsHtml}</div>
+      ${c.intro?`<div class="intro">${ic('brief')}<div>${esc(c.intro)}</div></div>`:''}
+      ${c.descr?`<div class="notes"><div class="nlab">${ic('clip')}招聘说明</div>${clampHtml(c.descr,'descr')}</div>`:''}
+      ${(c.tags&&c.tags.length)?`<div class="tagrow">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}
+    </div>
+    <div class="dp-foot">
+      <button class="btn-done" onclick="markCard(${c.id},'applied')">${ic('check')}整卡已投</button>
+      <button class="btn-pause" onclick="markCard(${c.id},'paused')">${ic(allPaused?'play':'pause')}${allPaused?'取消整卡暂缓':'整卡暂缓'}</button>
+      <button class="btn-drop" onclick="markCard(${c.id},'dropped')">${ic('x')}整卡放弃</button>
+    </div>`;
+}
+function selectCard(id,openDrawer){
+  SEL_CARD=id;
+  document.querySelectorAll('#panel-apply .md-item').forEach(el=>{
+    const on=Number(el.dataset.id)===id;
+    el.classList.toggle('sel',on);
+    el.setAttribute('aria-selected',on?'true':'false');
+  });
+  const c=DB.cards.find(x=>x.id===id)||null;
+  const dp=$('#md-detail');
+  if(dp){
+    dp.innerHTML=detailPaneHtml(c);
+    if(Q.trim())markHl(dp,Q.trim().toLowerCase());
+    if(openDrawer&&window.innerWidth<1024){
+      DRAWER_OPEN=true;dp.classList.add('drawer-open');
+      const bd=$('#md-backdrop');if(bd)bd.classList.add('show');
+      document.body.classList.add('modal-open');
+    }
+  }
+}
+function closeDetailDrawer(){
+  DRAWER_OPEN=false;
+  const dp=$('#md-detail');if(dp)dp.classList.remove('drawer-open');
+  const bd=$('#md-backdrop');if(bd)bd.classList.remove('show');
+  syncModalLock();
+}
+const SEL_TAB={records:null,interview:null,test:null,leads:null,verify:null,rush:null,excluded:null};
+const TAB_DRAWER={};
+function selectTabItem(tab,key,openDrawer){
+  const listEl=document.querySelector('#panel-'+tab+' .md-list-col');
+  const prevTop=listEl?listEl.scrollTop:0;
+  SEL_TAB[tab]=key;
+  if(openDrawer&&window.innerWidth<1024){TAB_DRAWER[tab]=true;document.body.classList.add('modal-open');}
+  renderBoard();
+  const newListEl=document.querySelector('#panel-'+tab+' .md-list-col');
+  if(newListEl)newListEl.scrollTop=prevTop;
+}
+function closeTabDrawer(tab){
+  TAB_DRAWER[tab]=false;
+  const d=document.getElementById('md-detail-'+tab),b=document.getElementById('md-backdrop-'+tab);
+  if(d)d.classList.remove('drawer-open');if(b)b.classList.remove('show');
+  syncModalLock();
+}
+function renderBoard(){
+  renderHead();
+  /* P0-1 页签只做导航不重复堆叠统计卡数字 */
+  $('#btabs').innerHTML=BTABS.map(([k,label])=>`<button data-t="${k}" class="${k===BTAB?'on':''}"${k===BTAB?' aria-current="page"':''} onclick="setBTab('${k}')">${ic(TABIC[k]||'dot')}${label}</button>`).join('');
+  const cards=DB.cards.toSorted((a,b)=>{if(a.deadline&&b.deadline)return a.deadline<b.deadline?-1:1;if(a.deadline)return -1;if(b.deadline)return 1;return a.id-b.id});
+  const openCards=[],pauseCards=[];
+  for(const c of cards){
+    const openN=c.jobs.filter(j=>!isPaused(c.id,j.title)).length;
+    if(openN===0&&c.jobs.length===0)continue;
+    if(openN>0)openCards.push(c);else if(c.jobs.length)pauseCards.push(c);
+  }
+  const allListed=[...openCards,...pauseCards];
+  if(!allListed.some(c=>c.id===SEL_CARD))SEL_CARD=allListed.length?allListed[0].id:null;
+  const selObj=allListed.find(c=>c.id===SEL_CARD)||null;
+  const cnt=openCounts();
+  const openHtml=openCards.map((c,i)=>mdItemHtml(c,i+1)).join('');
+  const pauseHtml=pauseCards.map((c,i)=>mdItemHtml(c,i+1)).join('');
+  $('#panel-apply').innerHTML=`
+    <div class="md-shell">
+      <div class="md-list-col" role="listbox" aria-label="待投递公司列表">
+        <div class="md-sec"><div class="md-sec-hd"><span>待投递</span><span>${cnt.openCards} 家 · ${cnt.openJobs} 岗</span></div>${openHtml||'<div class="dp-empty">暂无待投递公司</div>'}</div>
+        ${pauseHtml?`<div class="md-sec"><div class="md-sec-hd"><span>暂缓投递</span><span>${pauseCards.length} 家</span></div>${pauseHtml}</div>`:''}
+      </div>
+      <div class="md-backdrop${DRAWER_OPEN?' show':''}" id="md-backdrop" onclick="closeDetailDrawer()"></div>
+      <aside class="md-detail-col${DRAWER_OPEN?' drawer-open':''}" id="md-detail" aria-label="公司详情">${detailPaneHtml(selObj)}</aside>
+    </div>`;
+
+  const wrapMD=(tab,ariaList,listInner,detailInner,cnt)=>`
+    <div class="md-shell${(typeof cnt==='number'&&cnt>0&&cnt<=5)?' md-compact':''}">
+      <div class="md-list-col" role="listbox" aria-label="${esc(ariaList)}">${listInner}</div>
+      <div class="md-backdrop${TAB_DRAWER[tab]?' show':''}" id="md-backdrop-${tab}" onclick="closeTabDrawer('${tab}')"></div>
+      <aside class="md-detail-col${TAB_DRAWER[tab]?' drawer-open':''}" id="md-detail-${tab}" aria-label="详情面板">${detailInner}</aside>
+    </div>`;
+  const mdTip=(t)=>{const s=String(t||'').trim();return s?(s.length>60?s.slice(0,60)+'…':s)+'（点击右侧查看全文）':'点击右侧查看详情'};
+  const drawerCloseBtn=(tab)=>`<button class="ibtn dp-close" title="关闭" aria-label="关闭详情" onclick="closeTabDrawer('${tab}')">${ic('x')}</button>`;
+
+  /* 全部已投 → 主从：左公司列表 + 右岗位详情 */
+  const recs=sortedRecords();
+  const byCo=new Map();
+  for(const r of recs){const k=r.company||'（未填公司）';if(!byCo.has(k))byCo.set(k,[]);byCo.get(k).push(r)}
+  const recGrps=[...byCo.entries()].map(([co,rs])=>{
+    rs.sort((a,b)=>(b.appliedOn||'')<(a.appliedOn||'')?-1:(b.appliedOn||'')>(a.appliedOn||'')?1:b.id-a.id);
+    const isIso=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'');
+    const dates=rs.map(r=>r.appliedOn).filter(isIso).sort();
+    const locs=[...new Set(rs.map(r=>(r.location||'').trim()).filter(Boolean))];
+    const sc={};rs.forEach(r=>sc[r.status]=(sc[r.status]||0)+1);
+    const allq=rs.map(r=>r.company+' '+r.job+' '+(r.location||'')+' '+(r.status||'')+' '+(r.note||'')+' '+(r.salary||'')).join(' ').toLowerCase();
+    return {co,rs,latest:dates[dates.length-1]||'',earliest:dates[0]||'',locs,sc,allq,maxId:Math.max(...rs.map(r=>r.id||0))};
+  });
+  recGrps.sort((a,b)=>(b.latest||'').localeCompare(a.latest||'')||b.maxId-a.maxId);
+  if(!recGrps.some(g=>g.co===SEL_TAB.records))SEL_TAB.records=recGrps.length?recGrps[0].co:null;
+  const selRec=recGrps.find(g=>g.co===SEL_TAB.records)||null;
+  const recJobRow=r=>{
+    const q=(r.company+' '+r.job+' '+(r.location||'')+' '+(r.status||'')+' '+(r.note||'')+' '+(r.salary||'')+' '+(r.jd||'')).toLowerCase();
+    const noteRaw=(r.note||'').trim();
+    const autoNote=/^看板标记已投递（.*）$/.test(noteRaw)&&noteRaw.includes(r.appliedOn||'\u0000');
+    const sub=[esc(r.location||''),esc(autoNote?'':noteRaw)].filter(Boolean).join(' · ');
+    return `<div class="rjob flt" data-q="${esc(q)}">
+      <span class="jdate" title="${/^\d{4}-\d{2}-\d{2}$/.test(r.appliedOn||'')?'投递日期 '+esc(r.appliedOn):'未记录日期'}">${/^\d{4}-\d{2}-\d{2}$/.test(r.appliedOn||'')?esc(r.appliedOn):'—'}</span>
+      <div class="jmain"><div class="jtitle">${r.url?`<a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.job)}</a>`:esc(r.job)}${r.salary?` ${salChip(r.salary)}`:''}</div>
+        ${sub?`<div class="jsub" title="${esc((r.location||'')+(!autoNote&&r.note?' · '+r.note:''))}">${sub}</div>`:''}${r.jd?`<div class="jdbox"><button type="button" class="jdtoggle" onclick="const b=this.nextElementSibling;b.hidden=!b.hidden;this.textContent=b.hidden?'展开 JD':'收起 JD'">展开 JD</button><div class="jdbody" hidden>${formatRichText(r.jd)}</div></div>`:''}</div>
+      <span class="stpill st-${esc(r.status)}"><i class="sdot"></i><select class="stsel" title="更改状态" onchange="setRecStatus(${r.id},this.value)">${STATUSES.map(x=>`<option ${x===r.status?'selected':''}>${x}</option>`).join('')}</select></span>
+      <button class="mini ibtn row-del" title="删除这条" aria-label="删除这条记录" onclick="delRecord(${r.id})">${ic('trash')}</button>
+    </div>`;
+  };
+  const recListHtml=recGrps.map(g=>{
+    const sel=g.co===SEL_TAB.records,first=g.rs[0]||{},sl=salLine(g.rs.map(r=>r.salary));
+    const coEnc=esc(JSON.stringify(g.co));
+    return `<div class="md-item flt${sel?' sel':''}" role="option" tabindex="0" aria-selected="${sel?'true':'false'}" data-q="${esc(g.allq)}" onclick="selectTabItem('records',${coEnc},true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTabItem('records',${coEnc},true)}">
+      <div class="md-item-top">
+        <div class="md-co-wrap"><span class="md-co">${esc(g.co)}</span></div>
+        <div class="md-badges">${g.rs.length>1?`<span class="md-pill">${g.rs.length} 岗</span>`:''}${g.latest?`<span class="md-pill">${esc(g.latest.slice(5))}</span>`:''}</div>
+      </div>
+      <div class="md-item-sub">
+        <span class="md-job-title">${esc(first.job||'')}</span>
+        ${sl.txt?`<span class="rsal${sl.neutral?' mut':''}" title="${esc(sl.tip)}">${esc(sl.txt)}</span>`:''}
+      </div>
+    </div>`;
+  }).join('');
+  const recDetailHtml=selRec?`<div class="dp-head"><div class="dp-title-wrap"><h2 class="dp-title">${esc(selRec.co)}</h2><div class="dp-sub">${esc(selRec.locs.join(' / ')||'已投记录')} · 共 ${selRec.rs.length} 个岗位</div></div><div class="dp-tools"><button class="mini" onclick="openRecordForm()">${ic('plus')}新增记录</button>${drawerCloseBtn('records')}</div></div><div class="dp-body"><div>${selRec.rs.map(recJobRow).join('')}</div></div>`:'<div class="dp-empty">从左侧选择一家公司查看已投岗位详情</div>';
+  $('#panel-records').innerHTML=wrapMD('records','全部已投公司列表',`<div class="md-sec"><div class="md-sec-hd"><span>全部已投</span><span>${recGrps.length} 家 · ${recs.length} 条 <button class="mini-btn" onclick="openRecordForm()">${ic('plus')}新增</button></span></div>${recListHtml||'<div class="dp-empty">暂无已投记录</div>'}</div>`,recDetailHtml,recGrps.length);
+
+  /* 面试中 / 笔试中 → 主从：左列表仅保留 chip 摘要 + 右详情展示完整流程与入口 */
+  const buildStagePanel=(tab,kind,title,iconName,arr)=>{
+    const list=arr||[];
+    if(list.length&&(SEL_TAB[tab]===null||SEL_TAB[tab]>=list.length))SEL_TAB[tab]=0;
+    if(!list.length)SEL_TAB[tab]=null;
+    const parseStage=(v)=>{
+      const metas=(v.metas||[]).filter(m=>m&&(m.before||m.text));
+      const txt=metas.map(m=>`${m.before||''}${m.text||''}${m.after||''}`).join(' ｜ ');
+      const href=safeUrl((metas.find(m=>m.href)||{}).href||'');
+      const curM=txt.match(/([^→｜·（）()]{2,18})(?:（当前环节）|\(当前环节\))/)||txt.match(/→\s*([^→｜·]{2,18})/)||txt.match(/(AI\s*面试|终面|二面|一面|群面|线上笔试|线下笔试|测评|笔试|面试)/);
+      const isoM=txt.match(/(\d{4}-\d{2}-\d{2})/),cnM=txt.match(/(\d{1,2}月\d{1,2}日)/);
+      const chipLbl=curM?curM[1].trim():(kind==='iv'?'面试推进中':'笔试待完成');
+      let dtStr='';
+      if(isoM){const d=new Date(isoM[1]+'T00:00:00');dtStr=isoM[1].slice(5)+(isNaN(d)?'':' 周'+WD[d.getDay()]);}
+      else if(cnM){dtStr=cnM[1];}
+      const chipTxt=dtStr?`${chipLbl} · ${dtStr}`:chipLbl;
+      return {metas,txt,href,chipTxt};
+    };
+    const listHtml=list.map((v,i)=>{
+      const p=parseStage(v),sel=SEL_TAB[tab]===i;
+      return `<div class="md-item flt${sel?' sel':''}" role="option" tabindex="0" aria-selected="${sel?'true':'false'}" data-q="${esc((v.company+' '+v.job+' '+p.txt).toLowerCase())}" onclick="selectTabItem('${tab}',${i},true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTabItem('${tab}',${i},true)}">
+        <div class="md-item-top"><div class="md-co-wrap"><span class="md-co">${esc(v.company)}</span></div><span class="md-chev">${ic('chev')}</span></div>
+        <div class="md-item-sub"><span class="md-job-title">${esc(v.job||'')}</span></div>
+        <div class="stage-line"><span class="stage-chip ${kind}">${esc(p.chipTxt)}</span></div>
+      </div>`;
+    }).join('');
+    const selV=SEL_TAB[tab]!==null?list[SEL_TAB[tab]]:null;
+    let detailHtml='<div class="dp-empty">从左侧选择一条记录查看完整流程</div>';
+    if(selV){
+      const p=parseStage(selV);
+      const detailItems=p.metas.map(m=>`<li>${m.before?`<span class="sd-k">${esc(m.before.replace(/[：:·\s]+$/,''))}</span>`:''}<span>${m.href?`<a href="${esc(safeUrl(m.href))}" target="_blank" rel="noopener">${esc(m.text||m.href)}</a>`:esc(m.text||'')}${m.after?esc(m.after):''}</span></li>`).join('');
+      detailHtml=`<div class="dp-head"><div class="dp-title-wrap"><h2 class="dp-title">${esc(selV.company)}</h2><div class="dp-sub">${esc(selV.job||'')}</div></div><div class="dp-tools">${p.href?`<a class="slink" href="${esc(p.href)}" target="_blank" rel="noopener">${ic('ext')}打开入口</a>`:''}${drawerCloseBtn(tab)}</div></div>
+      <div class="dp-body">
+        <div><span class="stage-chip ${kind}">${esc(p.chipTxt)}</span></div>
+        <div class="dp-block" style="margin-bottom:0"><div class="dp-block-lbl">${ic(iconName)}流程与来源详情</div>${detailItems?`<ul class="stage-detail-list">${detailItems}</ul>`:'<div class="small mut">无更多详情</div>'}</div>
+      </div>`;
+    }
+    $('#panel-'+tab).innerHTML=wrapMD(tab,title+'列表',`<div class="md-sec"><div class="md-sec-hd"><span>${title}（待办队列）</span><span>${list.length} 条</span></div>${listHtml||'<div class="dp-empty">暂无记录</div>'}</div>`,detailHtml,list.length);
+  };
+  buildStagePanel('interview','iv','面试中','users',DB.interview);
+  buildStagePanel('test','ts','笔试中','pen',DB.test);
+
+  /* 待投线索 → 主从：左紧凑分组列表（<=2 条自动并入其它线索）+ 右详情 */
+  const groups=(DB.leadGroups&&DB.leadGroups.length)?DB.leadGroups:[{key:'A',title:'A 组'},{key:'B',title:'B 组'},{key:'C',title:'C 组'},{key:'D',title:'D 组'}];
+  const leadLinkItems=Object.entries(DB.leadLinks||{}).map(([co,l])=>`<a class="llchip" href="${esc(safeUrl(l.href))}" target="_blank" rel="noopener">${ic('ext')}<b>${esc(co)}</b><span>${esc(l.label||l.href)}</span></a>`).join('');
+  const allLeads=DB.leads.map((l,idx)=>Object.assign({_idx:idx},l));
+  if(allLeads.length&&(SEL_TAB.leads===null||SEL_TAB.leads>=allLeads.length))SEL_TAB.leads=0;
+  if(!allLeads.length)SEL_TAB.leads=null;
+  const seenG=new Set(),leadBuckets=[],smallLeads=[];
+  for(const g of groups){const rows=allLeads.filter(l=>l.groupKey===g.key);seenG.add(g.key);if(!rows.length)continue;if(rows.length<=2)smallLeads.push(...rows);else leadBuckets.push({title:g.title,rows});}
+  const restLeads=allLeads.filter(l=>!seenG.has(l.groupKey));
+  if(smallLeads.length||restLeads.length)leadBuckets.push({title:'其它线索',rows:[...smallLeads,...restLeads]});
+  const isLeadDate=t=>/\d{4}-\d{2}-\d{2}|\d{1,2}月\d{1,2}日|招满即止|随时截止|长期有效/.test(t||'');
+  const leadItemHtml=l=>{
+    const sel=SEL_TAB.leads===l._idx;
+    return `<div class="md-item flt${sel?' sel':''}" role="option" tabindex="0" aria-selected="${sel?'true':'false'}" title="${esc(mdTip(l.note||l.deadlineText||l.job))}" data-q="${esc((l.company+' '+(l.job||'')+' '+(l.location||'')+' '+(l.note||'')+' '+(l.req||'')).toLowerCase())}" onclick="selectTabItem('leads',${l._idx},true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTabItem('leads',${l._idx},true)}">
+      <div class="md-item-top"><div class="md-co-wrap"><span class="md-co">${esc(l.company)}</span></div><div class="md-badges">${l.deadlineText?`<span class="md-pill">${esc(isLeadDate(l.deadlineText)?l.deadlineText:'未公布')}</span>`:''}</div></div>
+      <div class="md-item-sub"><span class="md-job-title">${esc(l.job||'')}</span>${l.location?`<span class="small mut">${esc(l.location)}</span>`:''}</div>
+    </div>`;
+  };
+  const leadListInner=leadBuckets.map(b=>`<div class="md-sec"><div class="md-sec-hd"><span>${esc(b.title)}</span><span>${b.rows.length} 条</span></div>${b.rows.map(leadItemHtml).join('')}</div>`).join('')||'<div class="dp-empty">暂无线索</div>';
+  const selLead=SEL_TAB.leads!==null?allLeads[SEL_TAB.leads]:null;
+  let leadDetailHtml='<div class="dp-empty">从左侧选择一条线索查看详情</div>';
+  if(selLead){
+    const rawDl=(selLead.deadlineText||'').trim();
+    const dlIsDate=isLeadDate(rawDl);
+    const dlShow=rawDl?(dlIsDate?rawDl:'未公布'):'—';
+    const noteParts=[];
+    if(rawDl&&!dlIsDate&&!(selLead.note||'').includes(rawDl))noteParts.push(rawDl);
+    if(selLead.note)noteParts.push(selLead.note);
+    const noteShow=noteParts.join('\n');
+    leadDetailHtml=`<div class="dp-head"><div class="dp-title-wrap"><h2 class="dp-title">${esc(selLead.company)}</h2><div class="dp-sub">${esc(selLead.job||'')}</div></div><div class="dp-tools">${drawerCloseBtn('leads')}</div></div>
+    <div class="dp-body">
+      <div class="dp-kv" style="margin-bottom:0">${(selLead.location||'').trim()?`<div class="dk">地点</div><div class="dv">${esc(selLead.location.trim())}</div>`:''}<div class="dk">截止</div><div class="dv">${esc(dlShow)}</div>${(selLead.src||'').trim()?`<div class="dk">来源</div><div class="dv">${esc(selLead.src.trim())}</div>`:''}</div>
+      ${selLead.req?`<div class="dp-block" style="margin-bottom:0"><div class="dp-block-lbl">岗位要求</div>${formatRichText(selLead.req)}</div>`:''}
+      ${noteShow?`<div class="dp-block" style="margin-bottom:0"><div class="dp-block-lbl">核实进展</div>${formatRichText(noteShow,{structured:false})}</div>`:''}
+      ${leadLinkItems?`<div class="dp-block" style="margin-bottom:0"><div class="dp-block-lbl">快捷入口</div><div class="leadlinks">${leadLinkItems}</div></div>`:''}
+    </div>`;
+  }
+  $('#panel-leads').innerHTML=wrapMD('leads','待投线索列表',leadListInner,leadDetailHtml,allLeads.length);
+
+  /* 备选 → 顶部快捷新增条 + 主从（左列表 + 右详情） */
+  if(!DB.verify.some(v=>v.id===SEL_TAB.verify))SEL_TAB.verify=DB.verify.length?DB.verify[0].id:null;
+  const selVer=DB.verify.find(v=>v.id===SEL_TAB.verify)||null;
+  const verListHtml=DB.verify.map(v=>{
+    const sel=v.id===SEL_TAB.verify;
+    return `<div class="md-item flt${sel?' sel':''}" role="option" tabindex="0" aria-selected="${sel?'true':'false'}" title="${esc(mdTip(v.why))}" data-q="${esc((v.who+' '+v.why).toLowerCase())}" onclick="selectTabItem('verify',${v.id},true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTabItem('verify',${v.id},true)}">
+      <div class="md-item-top"><div class="md-co-wrap"><span class="md-co">${esc(v.who)}</span></div><span class="md-chev">${ic('chev')}</span></div>
+      <div class="md-ex-why">${esc(v.why)}</div>
+    </div>`;
+  }).join('');
+  const verDetailHtml=selVer?`<div class="dp-head"><div class="dp-title-wrap"><h2 class="dp-title">${esc(selVer.who)}</h2><div class="dp-sub">备选 · 待核实</div></div><div class="dp-tools"><button class="mini ibtn row-del" style="opacity:1" title="删除" aria-label="删除备选项" onclick="delVerify(${selVer.id})">${ic('trash')}</button>${drawerCloseBtn('verify')}</div></div>
+    <div class="dp-body"><div class="dp-block" style="margin-bottom:0"><div class="dp-block-lbl">卡点 / 待核实原因</div>${selVer.why?formatRichText(selVer.why,{structured:false}):'无'}</div></div>`:'<div class="dp-empty">从左侧选择一条备选项查看详情</div>';
+  $('#panel-verify').innerHTML=`<div class="frm verify-bar"><input type="text" id="vf-who" aria-label="对象（如公司名）" placeholder="对象（如公司名）" style="flex:1;min-width:140px"><input type="text" id="vf-why" aria-label="卡点 / 待核实原因" placeholder="卡点 / 待核实原因" style="flex:2;min-width:200px"><button class="primary" onclick="submitVerify()">${ic('plus')}加入</button></div>${wrapMD('verify','备选列表',`<div class="md-sec"><div class="md-sec-hd"><span>备选</span><span>${DB.verify.length} 条</span></div>${verListHtml||'<div class="dp-empty">暂无备选项</div>'}</div>`,verDetailHtml,DB.verify.length)}`;
+
+  /* 冲刺项 → 主从（左列表 + 右详情） */
+  if(!DB.rush.some(r=>r.id===SEL_TAB.rush))SEL_TAB.rush=DB.rush.length?DB.rush[0].id:null;
+  const selRush=DB.rush.find(r=>r.id===SEL_TAB.rush)||null;
+  const rushListHtml=DB.rush.map(v=>{
+    const sel=v.id===SEL_TAB.rush;
+    return `<div class="md-item flt${sel?' sel':''}" role="option" tabindex="0" aria-selected="${sel?'true':'false'}" title="${esc(mdTip(v.descr||v.unit))}" data-q="${esc((v.title+' '+(v.unit||'')+' '+(v.descr||'')).toLowerCase())}" onclick="selectTabItem('rush',${v.id},true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTabItem('rush',${v.id},true)}">
+      <div class="md-item-top"><div class="md-co-wrap"><span class="md-co">${esc(v.title)}</span></div><span class="md-chev">${ic('chev')}</span></div>
+      ${v.unit?`<div class="md-ex-why">${esc(v.unit)}</div>`:''}
+    </div>`;
+  }).join('');
+  const rushDetailHtml=selRush?`<div class="dp-head"><div class="dp-title-wrap"><h2 class="dp-title">${esc(selRush.title)}</h2><div class="dp-sub">${esc(selRush.unit||'冲刺项')}</div></div><div class="dp-tools">${drawerCloseBtn('rush')}</div></div>
+    <div class="dp-body">
+      ${(selRush.tags||[]).length?`<div class="tagrow">${selRush.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}
+      ${selRush.descr?`<div class="dp-block" style="margin-bottom:0"><div class="dp-block-lbl">说明</div>${formatRichText(selRush.descr,{structured:false})}</div>`:''}
+      ${renderLinks(selRush.links)}
+    </div>`:'<div class="dp-empty">从左侧选择一条冲刺项查看详情</div>';
+  $('#panel-rush').innerHTML=wrapMD('rush','冲刺项列表',`<div class="md-sec"><div class="md-sec-hd"><span>冲刺项</span><span>${DB.rush.length} 项</span></div>${rushListHtml||'<div class="dp-empty">暂无冲刺项</div>'}</div>`,rushDetailHtml,DB.rush.length);
+
+  /* 已排除 → 主从：左紧凑单行列表（208 条极速扫读）+ 右完整原因详情 */
+  if(!DB.excluded.some(e=>e.id===SEL_TAB.excluded))SEL_TAB.excluded=DB.excluded.length?DB.excluded[0].id:null;
+  const selEx=DB.excluded.find(e=>e.id===SEL_TAB.excluded)||null;
+  const exListHtml=DB.excluded.map(e=>{
+    const sel=e.id===SEL_TAB.excluded;
+    return `<div class="md-item flt${sel?' sel':''}" role="option" tabindex="0" aria-selected="${sel?'true':'false'}" title="${esc(mdTip(e.why))}" data-q="${esc((e.who+' '+e.why).toLowerCase())}" onclick="selectTabItem('excluded',${e.id},true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTabItem('excluded',${e.id},true)}">
+      <div class="md-item-top"><div class="md-co-wrap"><span class="md-co">${esc(e.who)}</span></div><span class="md-chev">${ic('chev')}</span></div>
+      <div class="md-ex-why">${esc(e.why)}</div>
+    </div>`;
+  }).join('');
+  const exDetailHtml=selEx?`<div class="dp-head"><div class="dp-title-wrap"><h2 class="dp-title">${esc(selEx.who)}</h2><div class="dp-sub">已排除 · 待核实记录</div></div><div class="dp-tools"><button class="mini ibtn row-del" style="opacity:1" title="删除" aria-label="删除已排除项" onclick="delExcluded(${selEx.id})">${ic('trash')}</button>${drawerCloseBtn('excluded')}</div></div>
+    <div class="dp-body"><div class="dp-block" style="margin-bottom:0"><div class="dp-block-lbl">排除原因全文</div>${selEx.why?formatRichText(selEx.why,{structured:false}):'无'}</div></div>`:'<div class="dp-empty">从左侧选择一条已排除项查看原因全文</div>';
+  $('#panel-excluded').innerHTML=wrapMD('excluded','已排除列表',`<div class="md-sec"><div class="md-sec-hd"><span>已排除</span><span>${DB.excluded.length} 条</span></div>${exListHtml||'<div class="dp-empty">暂无已排除项</div>'}</div>`,exDetailHtml,DB.excluded.length);
+
+  setBTab(BTAB);
+}
+function submitVerify(){const who=$('#vf-who').value.trim(),why=$('#vf-why').value.trim();if(!who){toast('请填对象');return}addVerify(who,why)}
+</script>
+<script>
+/* ---------------- 表单：新增/编辑 ---------------- */
+function syncModalLock(){document.body.classList.toggle('modal-open',!!($('#form-area').children.length||$('#sform-area').children.length))}
+function closeForm(){$('#form-area').replaceChildren();syncModalLock()}
+function closeSForm(){$('#sform-area').replaceChildren();syncModalLock()}
+let _confirmCb=null;
+function openConfirm(msg,onOk,okLabel='确认',okCls='primary'){
+  _confirmCb=onOk;
+  $('#form-area').innerHTML=`<div class="card frm confirm-dlg" role="dialog" aria-modal="true" aria-labelledby="cfm-title"><div class="fhead"><h3 id="cfm-title">操作确认</h3><button class="ibtn" title="关闭" aria-label="关闭弹窗" onclick="closeForm()">${ic('x')}</button></div><p class="confirm-msg">${esc(msg)}</p><div class="frow"><button class="${esc(okCls)}" id="cfm-ok" onclick="const fn=_confirmCb;_confirmCb=null;closeForm();if(fn)fn()">${esc(okLabel)}</button><button onclick="_confirmCb=null;closeForm()">取消</button></div></div>`;
+  syncModalLock();
+  const okBtn=$('#cfm-ok');if(okBtn)okBtn.focus();
+}
+function paintCdCaps(){const el=$('#sf-cdverb');if(!el)return;const v=el.value||'';document.querySelectorAll('#sf-cdvcaps button').forEach(b=>b.classList.toggle('on',b.textContent===v))}
+function setCdVerb(v){const el=$('#sf-cdverb');if(el)el.value=v;paintCdCaps()}
+function sfTypeChanged(){const el=$('#sf-type');if(!el)return;const d={'exam-online':'开考','exam-offline':'开考',interview:'开始',talk:'开始',deadline:'截止'}[el.value];if(d)setCdVerb(d)}
+document.addEventListener('click',e=>{if(e.target.id==='form-area')closeForm();if(e.target.id==='sform-area')closeSForm();document.querySelectorAll('.hmenu[open]').forEach(m=>{if(!m.contains(e.target))m.open=false})});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if($('#form-area').innerHTML)closeForm();
+    if($('#sform-area').innerHTML)closeSForm();
+    if(DRAWER_OPEN)closeDetailDrawer();
+    Object.keys(TAB_DRAWER).forEach(k=>{if(TAB_DRAWER[k])closeTabDrawer(k)});
+    document.querySelectorAll('.hmenu[open]').forEach(m=>m.open=false);
+    return;
+  }
+  const tag=(e.target&&e.target.tagName)||'';
+  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||$('#form-area').children.length||$('#sform-area').children.length)return;
+  if(e.key==='/'){e.preventDefault();const bq=$('#bq');if(bq){bq.focus();bq.select()}return;}
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&document.body.dataset.view==='board'){
+    const items=[...document.querySelectorAll('#panel-'+BTAB+' .md-item.flt')].filter(el=>el.style.display!=='none');
+    if(!items.length)return;
+    e.preventDefault();
+    const idx=items.findIndex(el=>el.classList.contains('sel'));
+    const nextIdx=e.key==='ArrowDown'?(idx+1)%items.length:(idx-1+items.length)%items.length;
+    const next=items[nextIdx];
+    if(BTAB==='apply'){
+      selectCard(Number(next.dataset.id),false);
+      next.scrollIntoView({block:'nearest',behavior:'smooth'});
+    }else{
+      next.click();
+      const fresh=[...document.querySelectorAll('#panel-'+BTAB+' .md-item.flt')].filter(el=>el.style.display!=='none')[nextIdx];
+      if(fresh)fresh.scrollIntoView({block:'nearest',behavior:'smooth'});
+    }
+  }
+});
+let editCardId=null;
+function jobRowHtml(){return `<div class="jobrow">
+  <label>岗位名 *</label><input type="text" class="jr-t" placeholder="如 内容编导">
+  <label>岗位信息（城市 · 学历 · 届别）</label><input type="text" class="jr-m" placeholder="如 北京 · 硕士 · 2027 届">
+  <label>薪资（官方未公布就留空）</label><input type="text" class="jr-s" placeholder="如 8-10K/月">
+  <label>岗位说明 / JD 要点</label><textarea class="jr-d"></textarea>
+  <input type="hidden" class="jr-lh"><input type="hidden" class="jr-lt">
+  <div style="margin-top:6px"><button class="mini btn-drop" onclick="this.closest('.jobrow').remove()">删掉这个岗位</button></div></div>`}
+function openCardForm(id){
+  editCardId=id||null;
+  const c=id?DB.cards.find(x=>x.id===id):null;
+  show('board');
+  const hasMore=!!(c&&(c.unit||(c.tags&&c.tags.length)||c.descr||c.intro||c.rolling));
+  $('#form-area').innerHTML=`<div class="card frm" role="dialog" aria-modal="true" aria-labelledby="cf-title"><div class="fhead"><h3 id="cf-title">${c?'编辑公司卡':'新增公司卡'}</h3><button class="ibtn" title="关闭" aria-label="关闭弹窗" onclick="closeForm()">${ic('x')}</button></div><div class="fbody">
+    <div class="grid">
+      <div><label for="cf-company">公司名 *</label><input type="text" id="cf-company"></div>
+      <div><label for="cf-deadline">报名截止（留空 = 无公布截止）</label><input type="date" id="cf-deadline"></div>
+      <div><label for="cf-linktext">投递入口文字</label><input type="text" id="cf-linktext" placeholder="如 官方投递页"></div>
+      <div><label for="cf-linkhref">投递入口链接</label><input type="url" id="cf-linkhref" placeholder="https://"></div>
+    </div>
+    <details class="moreopts"${hasMore?' open':''} style="margin-top:10px"><summary>更多选项 · 单位 / 标签 / 简介与综述</summary>
+      <div class="grid">
+        <div><label for="cf-unit">单位 / 部门</label><input type="text" id="cf-unit"></div>
+        <div><label for="cf-tags">标签（逗号分隔）</label><input type="text" id="cf-tags"></div>
+      </div>
+      <label for="cf-rolling" style="margin-top:8px"><input type="checkbox" id="cf-rolling" style="width:auto"> 招满即止</label>
+      <label for="cf-descr">卡片综述</label><textarea id="cf-descr"></textarea>
+      <label for="cf-intro">企业简介</label><textarea id="cf-intro" placeholder="这家公司是做什么的、什么背景（一两句）"></textarea>
+    </details>
+    <h3 style="margin-top:12px">岗位</h3><div id="cf-jobs"></div>
+    <button onclick="$('#cf-jobs').insertAdjacentHTML('beforeend',jobRowHtml())">＋ 再加一个岗位</button>
+    </div><div class="frow"><button onclick="closeForm()">取消</button><button class="primary" onclick="submitCardForm()">保存</button></div></div>`;
+  const jobsEl=$('#cf-jobs');
+  if(c){
+    $('#cf-company').value=c.company||'';$('#cf-unit').value=c.unit||'';
+    $('#cf-deadline').value=c.deadline||'';$('#cf-tags').value=(c.tags||[]).join('，');
+    $('#cf-rolling').checked=!!c.rolling;$('#cf-descr').value=c.descr||'';$('#cf-intro').value=c.intro||'';
+    const l=(c.links||[])[0]||{};$('#cf-linktext').value=l.text||'';$('#cf-linkhref').value=l.href||'';
+    (c.jobs||[]).forEach(j=>{jobsEl.insertAdjacentHTML('beforeend',jobRowHtml());const row=jobsEl.lastElementChild;row.querySelector('.jr-t').value=j.title||'';row.querySelector('.jr-m').value=j.meta||'';row.querySelector('.jr-d').value=j.desc||'';row.querySelector('.jr-s').value=j.salary||'';row.querySelector('.jr-lh').value=j.link?j.link.href:'';row.querySelector('.jr-lt').value=j.link?j.link.text:''});
+  }
+  if(!jobsEl.children.length)jobsEl.insertAdjacentHTML('beforeend',jobRowHtml());
+  syncModalLock();
+}
+function submitCardForm(){
+  const company=$('#cf-company').value.trim();
+  if(!company){toast('请填公司名');return}
+  const jobs=[...document.querySelectorAll('#cf-jobs .jobrow')].map(r=>{const j={title:r.querySelector('.jr-t').value.trim(),meta:r.querySelector('.jr-m').value.trim(),desc:r.querySelector('.jr-d').value.trim(),salary:r.querySelector('.jr-s').value.trim()};const lh=r.querySelector('.jr-lh').value.trim();if(lh)j.link={href:lh,text:r.querySelector('.jr-lt').value.trim()};return j}).filter(j=>j.title);
+  if(!jobs.length){toast('至少填一个岗位');return}
+  const href=$('#cf-linkhref').value.trim(),lt=$('#cf-linktext').value.trim();
+  const data={company,unit:$('#cf-unit').value.trim(),deadline:$('#cf-deadline').value||null,rolling:$('#cf-rolling').checked,
+    descr:$('#cf-descr').value.trim(),intro:$('#cf-intro').value.trim(),tags:$('#cf-tags').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean),
+    jobs,links:href||lt?[{before:'投递入口：',text:lt||href,href,after:''}]:[]};
+  if(editCardId){
+    const c=DB.cards.find(x=>x.id===editCardId);if(!c)return;
+    const oldLinks=c.links||[];
+    const first=href||lt?[{before:(oldLinks[0]&&oldLinks[0].before)||'投递入口：',text:lt||href,href,after:(oldLinks[0]&&oldLinks[0].after)||''}]:[];
+    data.links=first.concat(oldLinks.slice(1));
+    Object.assign(c,data);
+    const titles=new Set(jobs.map(j=>j.title));
+    DB.pauses=DB.pauses.filter(p=>p.cardId!==c.id||titles.has(p.jobTitle));
+    toast('已保存修改');
+  }else{
+    DB.cards.push(Object.assign({id:nextId(DB.cards)},data));
+    toast('已建卡');
+  }
+  editCardId=null;closeForm();save();renderAll();
+}
+function recJobRowHtml(){return `<div class="jobrow">
+  <div class="grid">
+    <div><label>岗位名 *</label><input type="text" class="rjr-j" placeholder="如 品牌传播 / 产品策划"></div>
+    <div><label>地点</label><input type="text" class="rjr-l" placeholder="如 北京 / 上海"></div>
+    <div><label>薪资（官方未公布留空）</label><input type="text" class="rjr-s" placeholder="如 12–18k/月"></div>
+  </div>
+  <div style="margin-top:6px"><button type="button" class="mini btn-drop" onclick="if(document.querySelectorAll('#rf-jobs .jobrow').length>1)this.closest('.jobrow').remove();else toast('至少保留一个岗位')">删掉这个岗位</button></div></div>`}
+function openRecordForm(){
+  show('board');
+  $('#form-area').innerHTML=`<div class="card frm" role="dialog" aria-modal="true" aria-labelledby="rf-title"><div class="fhead"><h3 id="rf-title">新增已投记录</h3><button class="ibtn" title="关闭" aria-label="关闭弹窗" onclick="closeForm()">${ic('x')}</button></div><div class="fbody">
+    <div class="grid">
+      <div><label for="rf-company">公司名 *</label><input type="text" id="rf-company"></div>
+      <div><label for="rf-date">投递日期</label><input type="date" id="rf-date"></div>
+      <div><label for="rf-status">状态</label><select id="rf-status">${STATUSES.map(s=>`<option>${s}</option>`).join('')}</select></div>
+    </div>
+    <h3 style="margin-top:12px">投递岗位</h3><div id="rf-jobs"></div>
+    <button type="button" onclick="$('#rf-jobs').insertAdjacentHTML('beforeend',recJobRowHtml())">＋ 再加一个岗位</button>
+    <details class="moreopts" style="margin-top:12px"><summary>更多选项 · 投递链接 / 备注</summary>
+      <div class="grid">
+        <div><label for="rf-url">投递链接</label><input type="url" id="rf-url" placeholder="https://"></div>
+      </div>
+      <label for="rf-note">备注</label><textarea id="rf-note"></textarea>
+    </details>
+    </div><div class="frow"><button onclick="closeForm()">取消</button><button class="primary" onclick="submitRecordForm()">保存</button></div></div>`;
+  $('#rf-date').value=todayStr();
+  $('#rf-jobs').insertAdjacentHTML('beforeend',recJobRowHtml());
+  syncModalLock();
+}
+function submitRecordForm(){
+  const company=$('#rf-company').value.trim();
+  if(!company){toast('请填公司名');return}
+  const rows=[...document.querySelectorAll('#rf-jobs .jobrow')].map(r=>({job:r.querySelector('.rjr-j').value.trim(),location:r.querySelector('.rjr-l').value.trim(),salary:r.querySelector('.rjr-s').value.trim()})).filter(x=>x.job);
+  if(!rows.length){toast('至少填一个岗位');return}
+  const appliedOn=$('#rf-date').value||null,status=$('#rf-status').value,url=$('#rf-url').value.trim(),note=$('#rf-note').value.trim();
+  rows.forEach(x=>DB.records.push({id:nextId(DB.records),company,job:x.job,location:x.location,appliedOn,status,jd:'',url,salary:x.salary,note}));
+  closeForm();save();renderAll();toast(rows.length>1?`已添加 ${rows.length} 条记录`:'已添加记录');
+}
+
+/* ---------------- 日程表 ---------------- */
+const TL={assess:'线上测评','exam-online':'线上笔试','exam-offline':'线下笔试',ai:'AI面试',interview:'真人面试',talk:'宣讲会',deadline:'网申截止',todo:'待办',done:'已完成'};
+const FIVE=['assess','exam-online','exam-offline','ai','interview'];
+const TYPEIC={assess:'clip','exam-online':'pen','exam-offline':'pen',ai:'spark',interview:'users',talk:'mega',deadline:'clock',todo:'inbox',done:'check'};
+const PIC={'投递中':'send','笔试':'pen','面试':'users','未通过':'xcirc'};
+function finished(it){return it.done||it.dropped||it.type==='done'||/^(已完成|已过期|已结束)/.test(it.status||'')}
+function visible(it){const end=it.dateEnd||it.date;return !finished(it)&&!(end&&end<todayStr())}
+function daysUntil(ds){const t=new Date();t.setHours(0,0,0,0);const d=new Date(ds+'T00:00:00');return Math.round((d-t)/864e5)}
+function cdText(it){
+  const days=daysUntil(it.date),tm=it.time?' '+esc(it.time):'';
+  if(days===0)return `0 天后 · 今天${tm}`;
+  if(days===1)return `1 天后 · 明天${tm}`;
+  const d=new Date(it.date+'T00:00:00');
+  return `${days} 天后 · ${d.getMonth()+1} 月 ${d.getDate()} 日${tm}`;
+}
+const WD=['日','一','二','三','四','五','六'];
+function fmtD(ds){if(!ds)return'';const d=new Date(ds+'T00:00:00');return `${d.getMonth()+1}月${d.getDate()}日（周${WD[d.getDay()]}）`}
+function warnTags(it){
+  const t=((it.status||'')+' '+(it.detail||'')).replace(/不撞车|无撞车|未撞车|没撞车|没有撞车|不冲突|无冲突/g,'');
+  const out=[];
+  if(t.includes('撞车'))out.push(`<span class="wtag">${ic('alert')}疑似撞车</span>`);
+  if(t.includes('待核对')||t.includes('待确认'))out.push(`<span class="wtag amb">${ic('eye')}待核对</span>`);
+  if(t.includes('逾期')||t.includes('视为放弃'))out.push(`<span class="wtag crit">${ic('clock')}逾期视为放弃</span>`);
+  return out.join('');
+}
+/* 旧版整段截止文案；行视图已改用 dlMain/dlSub 拆分，此处保留供表单/分享复用 */
+function dlText(c){
+  if(!c.deadline)return c.rolling?'招满即止':'无截止';
+  const d=daysUntil(c.deadline),md=esc(c.deadline.slice(5));
+  if(d<0)return `已过期 · ${esc(c.deadline)}`;
+  if(d===0)return `今天截止 · ${md}`;
+  return `剩 ${d} 天 · ${md} 截止`;
+}
+/* 截止文案拆两段：主段（剩 N 天）永远显示，副段（· 12-06 截止）在窄屏收起 */
+function dlMain(c){
+  if(!c.deadline)return c.rolling?'招满即止':'';
+  const d=daysUntil(c.deadline);
+  if(d<0)return '已过期';
+  if(d===0)return '今天截止';
+  return `剩 ${d} 天`;
+}
+function dlSub(c){
+  if(!c.deadline)return '';
+  const md=(c.deadline||'').slice(5),d=daysUntil(c.deadline);
+  if(d<0)return ' · '+c.deadline;
+  if(d===0)return ' · '+md;
+  return ' · '+md+' 截止';
+}
+function schedOps(it){return `<button class="btn-done" onclick="schedDone(${it.id})">${ic('check')}完成</button>
+  <button class="btn-drop" onclick="schedDrop(${it.id})">${ic('x')}放弃</button>`}
+function entryLine(it){return it.entry?`<div class="small iline">${ic('ext')}<a href="${esc(safeUrl(it.entry))}" target="_blank" rel="noopener">${esc(it.entryText||it.entry)}</a></div>`:(it.entryText?`<div class="small iline">${ic('ext')}${esc(it.entryText)}</div>`:'')}
+function srcLine(it){return it.link?`<div class="small mut iline">${ic('link')}<a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">${esc(it.linkText||it.link)}</a></div>`:''}
+/* 日程行（2026-11-26）：原来「迫在眉睫」每张卡撑满整行宽、约 240px 高，
+   一屏只放得下 3 条。改成与待投递同一套「行 + 展开」：收起 ~52px，
+   左栏放日期（迫在眉睫区放倒计时），点开才看详情、入口链接与完成/放弃。 */
+function srowHtml(it){
+  const hasDate=!!it.date;
+  const days=hasDate?daysUntil(it.date):null;
+  const d=hasDate?new Date(it.date+'T00:00:00'):null;
+  const over=days!==null&&days<0;
+  const tier=days===null?'':(over||days<=1?'u0':days<=3?'u1':'u2');
+  const TVERB={deadline:'截止','exam-online':'开考','exam-offline':'开考',interview:'面试',ai:'AI 面试',assess:'测评',talk:'宣讲'};
+  const verb=it.cdVerb||TVERB[it.type]||'';
+  const key='s'+it.id, open=OPENROWS.has(key);
+  const timePart=it.time?esc(it.time):'';
+  const statusClean=(it.status||'').trim();
+  const sub=[timePart,statusClean&&statusClean!==(TL[it.type]||'')?esc(statusClean):''].filter(Boolean).join(' · ');
+  let gut;
+  if(!hasDate)gut=`<div class="sdate"><b class="mut">未定</b><span>无日期</span></div>`;
+  else gut=`<div class="sdate"><b>${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}</b><span>周${WD[d.getDay()]}</span></div>`;
+  const pill=(days!==null&&days<=7)?`<span class="cdpill ${tier}">${over?'已逾期':days===0?'今天':days===1?'明天':days===2?'后天':days+' 天后'}</span>`:'';
+  const q=(it.company+' '+(it.title||'')+' '+(it.status||'')+' '+(it.detail||'')+' '+(TL[it.type]||'')).toLowerCase();
+  const hot=(days!==null&&days>=0&&days<=3)?(days<=1?' hot0':' hot1'):'';
+  return `<div class="rrow srow flt${open?' open':''}${hot}" data-id="${key}" data-q="${esc(q)}">
+    <div class="rhead" role="button" tabindex="0" aria-expanded="${open?'true':'false'}" onclick="toggleRow(this)" onkeydown="rowKey(event,this)">
+      ${gut}
+      <div style="min-width:0">
+        <div class="sline1"><span class="rco">${esc(it.company||'')}</span><span class="stitle">${esc(it.title||'')}</span></div>
+        <div class="smeta2"><span class="tag tyc-${it.type||''}">${ic(TYPEIC[it.type]||'dot')}${esc(TL[it.type]||it.type||'')}</span>${sub?`<span class="smtxt">${sub}</span>`:''}${warnTags(it)}</div>
+      </div>
+      <div class="rmeta">${pill}</div>
+      <span class="rchev">${ic('chev')}</span>
+    </div>
+    <div class="rbody"${open?'':' hidden'}>
+      ${it.detail?clampHtml(it.detail,'descr'):''}${entryLine(it)}${srcLine(it)}
+      <div class="rfoot">${schedOps(it)}<button class="mini" onclick="openSchedForm(${it.id})">${ic('pencil')}编辑</button></div>
+    </div>
+  </div>`;
+}
+function itemHtml(it){return srowHtml(it)}
+let SF='all';try{SF=sessionStorage.getItem('qz-sf')||'all'}catch(e){}
+function setSF(t){SF=t;try{sessionStorage.setItem('qz-sf',t)}catch(e){}renderSched();}
+const NONJOB_RE=/党委|支部|党课|团日|班会|选课|论文|开题|答辩|体检|私人|个人事务/;
+function isNonJobSched(it){return !!(it&&(it.category==='personal'||NONJOB_RE.test((it.company||'')+' '+(it.title||''))))}
+let HIDE_NONJOB=true;try{const _hn=sessionStorage.getItem('qz-hide-nonjob');if(_hn!==null)HIDE_NONJOB=_hn==='1'}catch(e){}
+function toggleHideNonJob(){HIDE_NONJOB=!HIDE_NONJOB;try{sessionStorage.setItem('qz-hide-nonjob',HIDE_NONJOB?'1':'0')}catch(e){}renderSched();}
+let SVIEW='week';try{SVIEW=sessionStorage.getItem('qz-sview')||'week'}catch(e){}
+let CALW=null,CALM=null,SELDAY=null;
+function setSView(v){SVIEW=v;try{sessionStorage.setItem('qz-sview',v)}catch(e){}renderSched();}
+function calMove(d){const base=CALW?new Date(CALW):new Date();base.setHours(0,0,0,0);base.setDate(base.getDate()+d*7);CALW=base;renderSched();}
+function calMoveMonth(d){const base=CALM?new Date(CALM):new Date();base.setHours(0,0,0,0);base.setDate(1);base.setMonth(base.getMonth()+d);CALM=base;renderSched();}
+function calToday(){CALW=null;CALM=null;SELDAY=null;renderSched();}
+function selDay(ds){SELDAY=ds;renderSched();}
+const TYCOL={assess:'var(--c-amber)','exam-online':'var(--c-amber)','exam-offline':'var(--c-amber)',ai:'var(--c-green)',interview:'var(--c-green)',talk:'var(--c-blue)',deadline:'var(--danger)',todo:'var(--c-blue)'};
+function evColorCls(tp){if(tp==='interview'||tp==='ai')return 'ev-blue';if(tp==='exam-online'||tp==='exam-offline'||tp==='assess')return 'ev-amber';if(tp==='deadline')return 'ev-red';if(tp==='done')return 'ev-green';return 'ev-blue'}
+function parseTimeMin(it){
+  if(!it.time)return null;
+  if(it.dateEnd&&it.dateEnd!==it.date)return null;
+  const m=[...String(it.time).matchAll(/(\d{1,2})\s*[:：]\s*(\d{2})/g)];
+  if(!m.length)return null;
+  const s=Math.min(1439,parseInt(m[0][1],10)*60+parseInt(m[0][2],10));
+  let e;
+  if(m.length>=2){
+    e=parseInt(m[1][1],10)*60+parseInt(m[1][2],10);
+    if(e<=s)e=Math.min(1440,s+60);
+  }else{
+    const dur=(it.type==='exam-online'||it.type==='exam-offline')?120:60;
+    e=Math.min(1440,s+dur);
+  }
+  return {s,e,ve:Math.max(e,Math.min(1440,s+38)),label:m.length>=2?`${m[0][1].padStart(2,'0')}:${m[0][2]}–${m[1][1].padStart(2,'0')}:${m[1][2]}`:`${m[0][1].padStart(2,'0')}:${m[0][2]}`};
+}
+function layoutDayEvs(evs){
+  const sorted=evs.toSorted((a,b)=>a.s-b.s||b.ve-a.ve);
+  const out=[];let cluster=[],cEnd=-1;
+  const flush=()=>{
+    if(!cluster.length)return;
+    const cols=[];
+    cluster.forEach(ev=>{
+      let ci=cols.findIndex(end=>end<=ev.s);
+      if(ci===-1){ci=cols.length;cols.push(ev.ve)}else cols[ci]=ev.ve;
+      ev.col=ci;
+    });
+    const total=cols.length;
+    cluster.forEach(ev=>{ev.cols=total;out.push(ev)});
+    cluster=[];cEnd=-1;
+  };
+  sorted.forEach(ev=>{
+    if(cluster.length&&ev.s>=cEnd)flush();
+    cluster.push(ev);cEnd=Math.max(cEnd,ev.ve);
+  });
+  flush();
+  return out;
+}
+function formatSchedDetail(text){
+  const raw=String(text||'').trim();if(!raw)return '';
+  const splitSentences=s=>{
+    const out=[];let buf='',depth=0;
+    for(let i=0;i<s.length;i++){
+      const ch=s[i];
+      if('（(「【['.includes(ch))depth++;
+      else if('）)」】]'.includes(ch))depth=Math.max(0,depth-1);
+      buf+=ch;
+      if(depth===0&&ch==='。'){
+        const t=buf.trim();if(t)out.push(t);buf='';
+      }
+    }
+    if(buf.trim())out.push(buf.trim());
+    return out;
+  };
+  const blocks=[];
+  for(const line of raw.split(/\n+/).map(x=>x.trim()).filter(Boolean)){
+    if(line.length>42)blocks.push(...splitSentences(line));
+    else blocks.push(line);
+  }
+  if(blocks.length<=1&&!(blocks[0]||'').includes('；'))return `<p>${esc(blocks[0]||raw)}</p>`;
+  const items=blocks.map(seg=>{
+    const m=seg.match(/^([\u4e00-\u9fa5A-Za-z0-9]{2,6})[：:]\s*(.+)$/);
+    const lbl=m?m[1]:'';
+    const body=m?m[2]:seg;
+    const subs=body.split(/[；;]/).map(x=>x.trim()).filter(Boolean);
+    if(subs.length>1){
+      return `<li>${lbl?`<span class="sd-lbl">${esc(lbl)}</span>`:''}${esc(subs[0])}<ul class="sd-sublist">${subs.slice(1).map(s=>`<li>${esc(s)}</li>`).join('')}</ul></li>`;
+    }
+    return `<li>${lbl?`<span class="sd-lbl">${esc(lbl)}</span>`:''}${esc(body)}</li>`;
+  }).join('');
+  return `<ul class="sd-list">${items}</ul>`;
+}
+function openSchedDetail(id){
+  const it=DB.schedule.find(x=>x.id===id);if(!it)return;
+  const days=it.date?daysUntil(it.date):null;
+  const cd=days===null?'无日期':(days<0?'已逾期':days===0?'今天':days===1?'明天':days===2?'后天':days+' 天后');
+  const dateLine=it.date?fmtD(it.date)+(it.dateEnd&&it.dateEnd!==it.date?' ～ '+fmtD(it.dateEnd):''):'日期待定';
+  const cls=evColorCls(it.type);
+  const linksHtml=entryLine(it)+srcLine(it);
+  $('#sform-area').innerHTML=`<div class="card frm sdetail" role="dialog" aria-modal="true" aria-label="日程详情">
+    <div class="fhead">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap">
+        <span class="sd-badge ${cls}">${ic(TYPEIC[it.type]||'dot')}${esc(TL[it.type]||it.type||'日程')}</span>
+        <span class="sd-cd">${esc(cd)}</span>
+      </div>
+      <button class="ibtn" title="关闭" aria-label="关闭弹窗" onclick="closeSForm()">${ic('x')}</button>
+    </div>
+    <div class="fbody">
+      <div class="sd-co">${esc(it.company||'')}</div>
+      <div class="sd-title">${esc(it.title||'')}</div>
+      <div class="sd-meta">
+        <span>${ic('cal')}${esc(dateLine)}${it.time?' · '+esc(it.time):''}</span>
+        ${it.status?`<span>${ic('info')}${esc(it.status)}</span>`:''}
+        ${warnTags(it)}
+      </div>
+      ${it.detail?`<div class="sd-desc">${formatSchedDetail(it.detail)}</div>`:''}
+      ${linksHtml?`<div class="sd-links">${linksHtml}</div>`:''}
+    </div>
+    <div class="frow">
+      <button class="btn-done" onclick="closeSForm();schedDone(${it.id})">${ic('check')}完成</button>
+      <button onclick="openSchedForm(${it.id})">${ic('pencil')}编辑</button>
+      <button class="btn-drop" onclick="closeSForm();schedDrop(${it.id})">${ic('x')}放弃</button>
+    </div>
+  </div>`;
+  syncModalLock();
+}
+function weekCalHtml(live,inF){
+  const now=new Date(),todayMid=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const p2=n=>String(n).padStart(2,'0');
+  const dsOf=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+  const tStr=dsOf(todayMid);
+  const anchor=CALW?new Date(CALW):new Date(todayMid);
+  const monday=new Date(anchor);monday.setDate(anchor.getDate()-((anchor.getDay()+6)%7));
+  const sunday=new Date(monday);sunday.setDate(monday.getDate()+6);
+  const days=[];for(let i=0;i<7;i++){const d=new Date(monday);d.setDate(monday.getDate()+i);days.push({d,ds:dsOf(d)})}
+  const START_H=8,END_H=22,HOURS=END_H-START_H,PX=46;
+  const allDay={},timed={};days.forEach(x=>{allDay[x.ds]=[];timed[x.ds]=[]});
+  live.filter(x=>x.date&&inF(x)).forEach(x=>{
+    const tr=parseTimeMin(x);
+    if(tr&&timed[x.date]&&tr.s>=START_H*60&&tr.s<END_H*60){
+      const eClamped=Math.min(END_H*60,tr.e);
+      const veClamped=Math.min(END_H*60,Math.max(eClamped,tr.s+44));
+      timed[x.date].push({it:x,s:tr.s,e:eClamped,ve:veClamped,label:tr.label});
+    }else{
+      const a=x.date,b=(x.dateEnd&&x.dateEnd>=x.date)?x.dateEnd:x.date;
+      days.forEach(({ds})=>{if(ds>=a&&ds<=b)allDay[ds].push(x)});
+    }
+  });
+  const mTitle=monday.getMonth()===sunday.getMonth()
+    ?`${monday.getFullYear()}年${monday.getMonth()+1}月`
+    :`${monday.getFullYear()}年${monday.getMonth()+1}月 – ${sunday.getMonth()+1}月`;
+  const headCols=days.map(({d,ds})=>`<div class="acal-dh${ds===tStr?' is-today':''}"><span class="acal-dnum">${d.getDate()}</span><span class="acal-dwk">周${WD[d.getDay()]}</span></div>`).join('');
+  const calShortType={interview:'面试',ai:'AI面','exam-online':'笔试','exam-offline':'笔试',assess:'测评',deadline:'截止',talk:'宣讲',todo:'待办'};
+  const calShortCo=s=>String(s||'').replace(/(股份)?有限公司$|集团(有限公司)?$|投资集团.*$/,'').trim();
+  const calEvLabel=x=>{const tp=calShortType[x.type]||'';const co=calShortCo(x.company||x.title||'');return tp?`${tp}·${co}`:co;};
+  const adCols=days.map(({ds})=>`<div class="acal-adcol">${allDay[ds].map(x=>`<button type="button" class="acal-adpill ${evColorCls(x.type)}" onclick="openSchedDetail(${x.id})" title="${esc((x.time?x.time+' ':'')+(TL[x.type]||'')+' · '+(x.company||'')+' '+(x.title||''))}">${esc(calEvLabel(x))}</button>`).join('')}</div>`).join('');
+  const nowMin=now.getHours()*60+now.getMinutes();
+  const showNow=days.some(x=>x.ds===tStr)&&nowMin>=START_H*60&&nowMin<=END_H*60;
+  const nowTop=((nowMin-START_H*60)*PX/60).toFixed(1);
+  let gutter='';
+  for(let h=START_H;h<END_H;h++){
+    const nearNow=showNow&&Math.abs(h*60-nowMin)<=10;
+    gutter+=`<div class="acal-hr" style="top:${(h-START_H)*PX}px">${(h===START_H||nearNow)?'':p2(h)+':00'}</div>`;
+  }
+  if(showNow)gutter+=`<div class="acal-nowtag" style="top:${nowTop}px">${p2(now.getHours())}:${p2(now.getMinutes())}</div>`;
+  const dayCols=days.map(({ds})=>{
+    const laid=layoutDayEvs(timed[ds]);
+    const evHtml=laid.map(ev=>{
+      const top=((ev.s-START_H*60)*PX/60).toFixed(1),ht=Math.max(34,((ev.ve-ev.s)*PX/60-2)).toFixed(1);
+      const wPct=(100/ev.cols).toFixed(3),lPct=(ev.col*100/ev.cols).toFixed(3);
+      const cls=evColorCls(ev.it.type);
+      const ttl=`${TL[ev.it.type]||''} · ${ev.it.company||''}${ev.it.title?' · '+ev.it.title:''}`;
+      const showSub=parseFloat(ht)>=46&&ev.it.title;
+      return `<button type="button" class="acal-ev ${cls}" style="top:${top}px;height:${ht}px;left:calc(${lPct}% + 2px);width:calc(${wPct}% - 4px)" onclick="openSchedDetail(${ev.it.id})" title="${esc(ttl+' '+ev.label)}">
+        <div class="acal-evt">${esc(calEvLabel(ev.it))}</div>
+        ${showSub?`<div class="acal-evs">${esc(ev.it.title)}</div>`:''}
+        <div class="acal-evtm">${esc(ev.label)}</div>
+      </button>`;
+    }).join('');
+    const nowLine=(ds===tStr&&showNow)?`<div class="acal-nowline" style="top:${nowTop}px"></div>`:'';
+    return `<div class="acal-col${ds===tStr?' is-today':''}">${evHtml}${nowLine}</div>`;
+  }).join('');
+  return `<div class="acal-bar"><span class="acal-mtitle">${mTitle}</span><div class="acal-nav"><button onclick="calMove(-1)" title="上一周" aria-label="上一周">‹</button><button onclick="calToday()">今天</button><button onclick="calMove(1)" title="下一周" aria-label="下一周">›</button></div></div>
+  <div class="acal">
+    <div class="acal-head"><div class="acal-gpad"></div>${headCols}</div>
+    <div class="acal-allday"><div class="acal-adlab">全天</div>${adCols}</div>
+    <div class="acal-scroll">
+      <div class="acal-body" style="height:${HOURS*PX}px">
+        <div class="acal-gutter">${gutter}</div>
+        <div class="acal-cols">${dayCols}</div>
+      </div>
+    </div>
+  </div>`;
+}
+function monthCalHtml(live,inF){
+  const now=new Date();now.setHours(0,0,0,0);
+  const p2=n=>String(n).padStart(2,'0');
+  const dsOf=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+  const tStr=dsOf(now);
+  if(!SELDAY)SELDAY=tStr;
+  const byDay={};
+  live.filter(x=>x.date&&inF(x)).forEach(x=>{
+    const a=x.date,b=(x.dateEnd&&x.dateEnd>=x.date)?x.dateEnd:x.date;
+    let d=new Date(a+'T00:00:00');const end=new Date(b+'T00:00:00');let guard=0;
+    while(d<=end&&guard<62){(byDay[dsOf(d)]=byDay[dsOf(d)]||[]).push(x);d.setDate(d.getDate()+1);guard++;}
+  });
+  const base=CALM?new Date(CALM):new Date(now.getFullYear(),now.getMonth(),1);
+  const yr=base.getFullYear(),mo=base.getMonth();
+  const first=new Date(yr,mo,1),start=new Date(first);
+  start.setDate(1-((first.getDay()+6)%7));
+  const last=new Date(yr,mo+1,0),totalCells=Math.ceil((((first.getDay()+6)%7)+last.getDate())/7)*7;
+  let cells='';
+  for(let i=0;i<totalCells;i++){
+    const d=new Date(start);d.setDate(start.getDate()+i);
+    const ds=dsOf(d),other=d.getMonth()!==mo;
+    const items=(byDay[ds]||[]).toSorted((a,b)=>(a.time||'')<(b.time||'')?-1:1);
+    const mShortT={interview:'面试',ai:'AI面','exam-online':'笔试','exam-offline':'笔试',assess:'测评',deadline:'截止',talk:'宣讲',todo:'待办'};
+    const mLabel=x=>{const tp=mShortT[x.type]||'';const co=String(x.company||x.title||'').replace(/(股份)?有限公司$|集团(有限公司)?$|投资集团.*$/,'').trim();return tp?`${tp}·${co}`:co;};
+    const pills=items.slice(0,3).map(x=>`<button type="button" class="mcal-pill ${evColorCls(x.type)}" onclick="event.stopPropagation();openSchedDetail(${x.id})" title="${esc((x.time?x.time+' ':'')+(TL[x.type]||'')+' · '+(x.company||'')+' '+(x.title||''))}">${esc(mLabel(x))}</button>`).join('')+(items.length>3?`<div class="cmore">+${items.length-3} 项</div>`:'');
+    cells+=`<div class="mcal-day${other?' other':''}${ds===tStr?' today':''}${ds===SELDAY?' sel':''}" onclick="selDay('${ds}')"><div class="mcal-num"><span>${d.getDate()}</span></div>${pills}</div>`;
+  }
+  const selItems=(byDay[SELDAY]||[]).toSorted((a,b)=>(a.time||'')<(b.time||'')?-1:1);
+  const sd=new Date(SELDAY+'T00:00:00');
+  return `<div class="acal-bar"><span class="acal-mtitle">${yr}年${mo+1}月</span><div class="acal-nav"><button onclick="calMoveMonth(-1)" title="上一月" aria-label="上一月">‹</button><button onclick="calToday()">今天</button><button onclick="calMoveMonth(1)" title="下一月" aria-label="下一月">›</button></div></div>
+  <div class="mcal">
+    <div class="mcal-head"><div>周一</div><div>周二</div><div>周三</div><div>周四</div><div>周五</div><div>周六</div><div>周日</div></div>
+    <div class="mcal-grid">${cells}</div>
+  </div>
+  <h2>${ic('cal','lg')}${SELDAY===tStr?'今天':`${sd.getMonth()+1}月${sd.getDate()}日 · 周${WD[sd.getDay()]}`} <span class="cnt">${selItems.length} 项</span></h2>
+  ${selItems.length?`<div class="rlist">${selItems.map(itemHtml).join('')}</div>`:'<p class="mut">这一天没有事项</p>'}`;
+}
+function renderSched(){
+  const sc2={};DB.records.forEach(r=>sc2[r.status]=(sc2[r.status]||0)+1);
+  const pipeDef=(DB.pipelineDef&&DB.pipelineDef.length)?DB.pipelineDef:[{label:'投递中',color:'#2456c4'},{label:'笔试',color:'#d97706'},{label:'面试',color:'#0e7a5f'},{label:'未通过',color:'#9aa1ad'}];
+  const pipe=pipeDef.filter(p=>p.label!=='待投线索').map(p=>`<span class="dst stc-${esc(p.label)}">${ic(PIC[p.label]||'dot')}${esc(p.label)} <b>${sc2[p.label]||0}</b></span>`).join(' ｜ ');
+  const allLive=DB.schedule.filter(visible);
+  const nonJobCnt=allLive.filter(isNonJobSched).length;
+  const live=HIDE_NONJOB?allLive.filter(x=>!isNonJobSched(x)):allLive;
+  const inF=x=>SF==='all'||x.type===SF;
+  const byDT=(a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1;
+  const rushAll=live.filter(x=>x.date&&FIVE.includes(x.type)).sort(byDT);
+  const dated=live.filter(x=>x.date&&inF(x)).sort(byDT);
+  const nodate=live.filter(x=>!x.date&&inF(x));
+  const windows=live.filter(x=>x.type==='deadline').length;
+  const cntT=t=>live.filter(x=>x.type===t).length;
+  const chips=[['all','全部'],['assess','线上测评'],['exam-online','线上笔试'],['exam-offline','线下笔试'],['ai','AI面试'],['interview','真人面试'],['talk','宣讲会'],['deadline','网申截止'],['todo','待办']].map(([k,l])=>{const n=k==='all'?live.length:cntT(k);return `<button data-k="${k}" class="${SF===k?'on':''}${n===0&&SF!==k?' zero-chip':''}" onclick="setSF('${k}')">${ic(k==='all'?'list':(TYPEIC[k]||'dot'))}${l} ${n}</button>`}).join('');
+  const now=new Date();
+  let nextPart;
+  if(rushAll.length){
+    const n0=rushAll[0],days=daysUntil(n0.date);
+    const dLbl=days<0?'已逾期':days===0?'今天':days===1?'明天':days+' 天后';
+    nextPart=`<span class="ss-item${days<=1?' urg':''}">${ic('flame')}最近节点 <b>${esc(n0.date.slice(5))}（${dLbl}）</b> ${esc(n0.company||'')}</span>`;
+  }else nextPart=`<span class="ss-item">${ic('flame')}最近节点 <b>暂无</b></span>`;
+  const isWeek=(SVIEW==='cal'||SVIEW==='week'),isMonth=(SVIEW==='month'),isList=!isWeek&&!isMonth;
+  $('#sched-main').innerHTML=`
+    <div class="sched-head"><div>
+      <div class="today">今天 <span class="bdate">${now.getMonth()+1}月${now.getDate()}日</span> · 周${WD[now.getDay()]}</div>
+</div>
+      <span style="flex:1"></span><span class="seg"><button class="${isList?'on':''}" onclick="setSView('list')">${ic('list')}时间线</button><button class="${isWeek?'on':''}" onclick="setSView('week')">${ic('cal')}周历</button><button class="${isMonth?'on':''}" onclick="setSView('month')">${ic('cal')}月历</button></span><button class="primary" onclick="openSchedForm()">${ic('plus')}新增日程</button></div>
+    <div class="sched-strip">${nextPart}<span class="ss-sep">·</span><span class="ss-item">待关闭窗口 <b>${windows}</b> 个</span><span class="ss-sep">·</span><span class="ss-item">在途节点 <b>${dated.length}</b> 个</span><span class="ss-sep">·</span><span class="ss-item">待通知/待处理 <b>${nodate.length}</b> 件</span></div>
+    <nav class="btabs chips" style="margin:2px 0 12px">${chips}<button class="${HIDE_NONJOB?'':'on'}" onclick="toggleHideNonJob()" title="默认隐藏校内党团、课程或私人事项，点击可随时切回显示（不删除数据）">${HIDE_NONJOB?'显示非求职':'隐藏非求职'}${nonJobCnt?` ${nonJobCnt}`:''}</button></nav>
+    ${isWeek?weekCalHtml(live,inF):''}
+    ${isMonth?monthCalHtml(live,inF):''}
+    ${isList?`<h2>${ic('cal','lg')}时间线 <span class="cnt">${dated.length} 项</span><span class="h2ops"><span class="lg-inline"><b style="color:var(--danger)">▍</b>今天/明天　<b style="color:var(--warn)">▍</b>2–3 天</span></span></h2>${dated.length?`<div class="rlist">${dated.map(itemHtml).join('')}</div>`:'<p class="mut">暂无</p>'}`:''}
+    ${isList?`<h2>${ic('inbox','lg')}无日期待办 <span class="cnt">${nodate.length} 件</span></h2>${nodate.length?`<div class="rlist">${nodate.map(itemHtml).join('')}</div>`:'<p class="mut">暂无</p>'}`:''}`;
+  if(isWeek){const sc=$('.acal-scroll');if(sc)sc.scrollTop=360;}
+  paintThemeBtn();
+}
+let editSchedId=null;
+function openSchedForm(id){
+  editSchedId=id||null;
+  const it=id?DB.schedule.find(x=>x.id===id):null;
+  show('sched');
+  $('#sform-area').innerHTML=`<div class="card frm" role="dialog" aria-modal="true" aria-labelledby="sf-title-h"><div class="fhead"><h3 id="sf-title-h">${it?'编辑日程':'新增日程'}</h3><button class="ibtn" title="关闭" aria-label="关闭弹窗" onclick="closeSForm()">${ic('x')}</button></div>
+    <div class="fbody">
+    <div class="grid">
+      <div><label for="sf-company">公司 *</label><input type="text" id="sf-company"></div>
+      <div><label for="sf-title">事项名 *</label><input type="text" id="sf-title" placeholder="如 线上笔试 / 终面"></div>
+      <div><label for="sf-type">类型</label><select id="sf-type" onchange="sfTypeChanged()">${Object.entries(TL).filter(([k])=>k!=='done').map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
+      <div><label for="sf-time">时间段（如 09:00–11:00）</label><input type="text" id="sf-time"></div>
+      <div><label for="sf-date">日期（留空 = 无日期待办）</label><input type="date" id="sf-date"></div>
+      <div><label for="sf-status">状态</label><input type="text" id="sf-status"></div>
+      <div style="grid-column:1/-1"><label>倒计时动词（按类型自动选，可改）</label><input type="hidden" id="sf-cdverb"><div class="caps" id="sf-cdvcaps"><button type="button" onclick="setCdVerb('开考')">开考</button><button type="button" onclick="setCdVerb('开始')">开始</button><button type="button" onclick="setCdVerb('截止')">截止</button></div></div>
+    </div>
+    <details class="moreopts"${it&&(it.dateEnd||it.entry||it.entryText||it.link||it.linkText||it.category)?' open':''}><summary>更多选项 · 结束日期 / 分类 / 链接与来源</summary>
+    <div class="grid">
+      <div><label for="sf-dateend">结束日期（窗口型事项）</label><input type="date" id="sf-dateend"></div>
+      <div><label for="sf-category">分类</label><select id="sf-category"><option value="">求职</option><option value="personal">私人·校内</option></select></div>
+      <div><label for="sf-entrytext">行动入口文字</label><input type="text" id="sf-entrytext"></div>
+      <div><label for="sf-entry">行动入口链接</label><input type="url" id="sf-entry" placeholder="https://"></div>
+      <div><label for="sf-linktext">出处文字</label><input type="text" id="sf-linktext"></div>
+      <div><label for="sf-link">出处链接</label><input type="url" id="sf-link" placeholder="https://"></div>
+    </div></details>
+    <label for="sf-detail">详情</label><textarea id="sf-detail"></textarea>
+    </div>
+    <div class="frow"><button onclick="closeSForm()">取消</button><button class="primary" onclick="submitSchedForm()">保存</button></div></div>`;
+  if(it){
+    $('#sf-company').value=it.company||'';$('#sf-title').value=it.title||'';$('#sf-type').value=it.type||'todo';
+    $('#sf-time').value=it.time||'';$('#sf-date').value=it.date||'';$('#sf-dateend').value=it.dateEnd||'';
+    $('#sf-status').value=it.status||'';$('#sf-cdverb').value=it.cdVerb||'';
+    $('#sf-entry').value=it.entry||'';$('#sf-entrytext').value=it.entryText||'';
+    $('#sf-link').value=it.link||'';$('#sf-linktext').value=it.linkText||'';
+    $('#sf-category').value=it.category||'';
+    $('#sf-detail').value=it.detail||'';
+  }
+  if(it)paintCdCaps();else sfTypeChanged();
+  syncModalLock();
+}
+function submitSchedForm(){
+  const company=$('#sf-company').value.trim(),title=$('#sf-title').value.trim();
+  if(!company||!title){toast('公司和事项名必填');return}
+  const data={company,title,type:$('#sf-type').value,time:$('#sf-time').value.trim(),
+    date:$('#sf-date').value||null,dateEnd:$('#sf-dateend').value||null,
+    status:$('#sf-status').value.trim(),cdVerb:$('#sf-cdverb').value.trim(),
+    entry:$('#sf-entry').value.trim(),entryText:$('#sf-entrytext').value.trim(),
+    link:$('#sf-link').value.trim(),linkText:$('#sf-linktext').value.trim(),
+    category:$('#sf-category').value||undefined,
+    detail:$('#sf-detail').value.trim()};
+  if(editSchedId){const it=DB.schedule.find(x=>x.id===editSchedId);if(!it)return;Object.assign(it,data);toast('已保存修改')}
+  else{DB.schedule.push(Object.assign({id:nextId(DB.schedule),done:false,dropped:false},data));toast('已添加日程')}
+  editSchedId=null;closeSForm();save();renderAll();
+}
+
+/* ---------------- 数据导出 / 导入 / .ics ---------------- */
+function download(name,content,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type:type||'text/plain;charset=utf-8'}));
+  a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},400);
+}
+function exportData(){download('秋招数据-'+todayStr()+'.json',JSON.stringify(DB,null,2),'application/json');toast('已导出数据 JSON，可交 AI 维护或留作备份')}
+/* 分享：整卡或单个岗位可复制为文本、或导出单卡 JSON；对方导入时合并进待投递，不覆盖其原有数据 */
+let shareObj=null,shareSingle=false;
+function shareCardObj(c,jobIdx){
+const jobs=(typeof jobIdx==='number')?[c.jobs[jobIdx]]:c.jobs;
+return {company:c.company,unit:c.unit||'',deadline:c.deadline||'',rolling:!!c.rolling,descr:c.descr||'',intro:c.intro||'',links:c.links||[],tags:c.tags||[],jobs:jobs.map(j=>{const o={title:j.title,meta:j.meta||'',desc:j.desc||'',salary:j.salary||''};if(j.link&&j.link.href)o.link={href:j.link.href,text:j.link.text||''};return o})};
+}
+function shareText(o){
+const L=[`【岗位分享】${o.company}`];
+if(o.unit)L.push(o.unit);
+L.push(`截止：${o.deadline||(o.rolling?'招满即止':'无公布截止')}`);
+const ls=(o.links||[]).filter(l=>l.href);
+if(ls.length){L.push('');ls.forEach(l=>{L.push(`${l.before||''}${l.text||'链接'}`);L.push(l.href)});}
+if(o.intro)L.push('',`企业简介：${o.intro}`);
+if(o.descr)L.push('',`招聘说明：${o.descr}`);
+o.jobs.forEach((j,i)=>{
+L.push('',o.jobs.length>1?`${i+1}. ${j.title}`:j.title);
+if(j.meta)L.push(j.meta);
+if(j.link)L.push(`${j.link.text||'岗位详情'}：${j.link.href}`);
+if(j.salary)L.push(`薪资：${j.salary}`);
+if(j.desc)L.push(`JD：${j.desc}`);
+});
+return L.join('\n');
+}
+function openShare(cardId,jobIdx){
+const c=DB.cards.find(x=>x.id===cardId);if(!c)return;
+shareSingle=(typeof jobIdx==='number');shareObj=shareCardObj(c,jobIdx);
+copyText(shareText(shareObj),'已复制分享文本，去粘贴发送吧');
+}
+function copyText(txt,msg){
+const done=()=>toast(msg||'已复制');
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>{fallbackCopy(txt);done()})}
+else{fallbackCopy(txt);done()}
+}
+function fallbackCopy(txt){
+const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();
+}
+function importData(input){
+  const f=input.files&&input.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{try{
+      const obj=JSON.parse(rd.result);
+      if(!obj||!Array.isArray(obj.cards)||!Array.isArray(obj.records)||!Array.isArray(obj.schedule))throw new Error('bad');
+      DB=norm(obj);closeForm();closeSForm();save();renderAll();toast('导入成功');
+    }catch(e){toast('导入失败：不是有效的数据 JSON')}};
+  rd.readAsText(f);input.value='';
+}
+function buildIcs(){
+  const rows=DB.schedule.filter(it=>it.date&&visible(it)).sort((a,b)=>a.date<b.date?-1:1);
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//qiuzhao-single//CN'];
+  for(const r of rows){
+    const d=(r.date||'').replace(/-/g,'');if(d.length!==8)continue;
+    const t=(r.time||'').split('–')[0].split('-')[0].trim().replace('：',':');
+    let dt='DTSTART;VALUE=DATE:'+d;
+    const m=t.match(/^(\d{1,2}):(\d{2})/);
+    if(m)dt=`DTSTART:${d}T${String(m[1]).padStart(2,'0')}${m[2]}00`;
+    const title=((r.company?r.company+' · ':'')+(r.title||'')).replace(/\n/g,' ');
+    let desc=(r.detail||'').replace(/\n/g,'\\n');
+    if(r.entry)desc+='\\n入口：'+r.entry;
+    lines.push('BEGIN:VEVENT','UID:item-'+r.id+'@qiuzhao-single','DTSTAMP:20260101T000000Z',dt,'SUMMARY:'+title,'DESCRIPTION:'+desc,'END:VEVENT');
+  }
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n')+'\r\n';
+}
+function exportIcs(){download('qiuzhao.ics',buildIcs(),'text/calendar');toast('已导出 .ics，可导入手机/电脑日历')}
+
+renderAll();
+</script>
+</body>
+</html>
